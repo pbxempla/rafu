@@ -254,9 +254,15 @@ export function Footer() {
           ))}
         </Reveal>
 
-        <p className="mt-12 text-right text-xs text-neutral-500 max-md:text-center">
-          © {site.year} {site.name}. All rights reserved.
-        </p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500 max-md:flex-col">
+          <ul className="flex gap-6">
+            <li><Link href="/terms" className="hover:text-black">Terms of use</Link></li>
+            <li><Link href="/privacy" className="hover:text-black">Privacy policy</Link></li>
+          </ul>
+          <p>
+            © {site.year} {site.name}. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );
