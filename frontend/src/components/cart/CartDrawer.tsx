@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { cart, useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import { CartLine } from "./CartLine";
+import { FreeShippingBar } from "./FreeShippingBar";
 
 export function CartDrawer() {
   const { items, open, subtotal } = useCart();
@@ -48,6 +49,9 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
+            <div className="shrink-0 border-b border-neutral-100 px-5 py-4">
+              <FreeShippingBar subtotal={subtotal} />
+            </div>
             <ul className="flex-1 divide-y divide-neutral-100 overflow-y-auto px-5">
               {items.map((i) => (
                 <CartLine key={i.key} item={i} onNavigate={() => cart.closeDrawer()} />
@@ -61,6 +65,9 @@ export function CartDrawer() {
               <p className="mt-1 text-xs text-neutral-500">Shipping and taxes are calculated at checkout.</p>
               <Link href="/checkout" onClick={() => cart.closeDrawer()} className="mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
                 Checkout
+              </Link>
+              <Link href="/cart" onClick={() => cart.closeDrawer()} className="mt-3 block text-center text-sm underline underline-offset-4">
+                View bag
               </Link>
             </div>
           </>

@@ -15,3 +15,9 @@ export const site = {
 
 // Checkout rules (placeholders: confirm before launch).
 export const shipping = { freeAbove: 5000, flatFee: 250 };
+
+// Payment options offered at checkout (placeholders: confirm with the payment gateway).
+export const paymentMethods = [
+  { id: "online", label: "Pay online", note: "UPI, cards and net banking" },
+  { id: "cod", label: "Cash on delivery", note: "Pay when your order arrives" },
+];
