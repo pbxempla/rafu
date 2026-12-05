@@ -83,7 +83,7 @@ export function BannerSlider() {
     <section
       aria-roledescription="carousel"
       aria-label="Featured collections"
-      className="px-3 md:px-[3vw]"
+      className="px-3 pt-4 md:px-[3vw] md:pt-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
