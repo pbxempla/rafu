@@ -13,7 +13,7 @@ export default function FindUsPage() {
   return (
     <main className="site-container pb-6">
       <header className="py-10 text-center md:py-14">
-        <h1 className="font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl">Find us</h1>
+        <h1 className="font-serif text-3xl uppercase tracking-[0.06em] md:text-5xl">Find us</h1>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 md:text-base">
           Come and feel the fabric in person, or talk to us from wherever you are.
         </p>

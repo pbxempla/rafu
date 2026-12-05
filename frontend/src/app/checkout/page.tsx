@@ -33,7 +33,7 @@ export default function CheckoutPage() {
 
   return (
     <main className="site-container py-8 md:py-12">
-      <h1 className="mb-8 font-serif text-3xl uppercase tracking-[0.15em]">Checkout</h1>
+      <h1 className="mb-8 font-serif text-3xl uppercase tracking-[0.06em]">Checkout</h1>
       <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-16">
         <form onSubmit={submit} className="space-y-10">
           <fieldset className="space-y-4">

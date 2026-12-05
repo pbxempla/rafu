@@ -33,7 +33,7 @@ export function BrowseCategories() {
   return (
     <section className="site-container py-14 md:py-20" aria-labelledby="browse-heading">
       <Reveal className="mb-10 text-center md:mb-14">
-        <h2 id="browse-heading" className="font-serif text-2xl uppercase tracking-[0.2em] md:text-4xl">
+        <h2 id="browse-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
           Browse our best designs
         </h2>
         <span className="mx-auto mt-4 block h-px w-16 bg-[#762826]" />

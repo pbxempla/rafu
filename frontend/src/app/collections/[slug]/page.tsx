@@ -31,7 +31,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           <span className="mx-2">/</span>
           <span className="text-black">{collection.title}</span>
         </nav>
-        <h1 className="font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl">{collection.title}</h1>
+        <h1 className="font-serif text-3xl uppercase tracking-[0.06em] md:text-5xl">{collection.title}</h1>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 md:text-base">{collection.description}</p>
         <span className="mx-auto mt-6 block h-px w-16 bg-[#762826]" />
       </header>

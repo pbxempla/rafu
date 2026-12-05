@@ -39,7 +39,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
       <section className="mt-20" aria-labelledby="related-heading">
         <Reveal>
-          <h2 id="related-heading" className="mb-8 text-center font-serif text-2xl uppercase tracking-[0.2em]">You may also like</h2>
+          <h2 id="related-heading" className="mb-8 text-center font-serif text-2xl uppercase tracking-[0.06em]">You may also like</h2>
         </Reveal>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
           {related.map((p, i) => (

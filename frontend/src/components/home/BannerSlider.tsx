@@ -129,7 +129,7 @@ export function BannerSlider() {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-[12%] flex flex-col items-center px-6 text-center text-white">
-                <h2 className={`${rise(i === active)} font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl`} style={d(250)}>{s.title}</h2>
+                <h2 className={`${rise(i === active)} font-serif text-3xl uppercase tracking-[0.06em] md:text-5xl`} style={d(250)}>{s.title}</h2>
                 <p className={`${rise(i === active)} mt-3 text-sm tracking-wide md:text-lg`} style={d(450)}>{s.subtitle}</p>
                 <Link
                   href={s.href}

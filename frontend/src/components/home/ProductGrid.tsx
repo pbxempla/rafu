@@ -11,7 +11,7 @@ export function ProductGrid() {
   return (
     <section className="site-container py-10">
       <Reveal className="mb-6 flex items-baseline justify-between">
-        <h2 className="text-lg uppercase tracking-widest">{readyToShip ? "Ready to ship" : "Latest arrivals"}</h2>
+        <h2 className="text-lg uppercase tracking-[0.08em]">{readyToShip ? "Ready to ship" : "Latest arrivals"}</h2>
         <span className="text-sm text-neutral-500">{items.length} products</span>
       </Reveal>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
