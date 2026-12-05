@@ -39,7 +39,7 @@ export function BrowseCategories() {
         <span className="mx-auto mt-4 block h-px w-16 bg-[#762826]" />
       </Reveal>
 
-      <ul className="-mx-3 flex snap-x snap-mandatory gap-6 overflow-x-auto px-3 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="-mx-3 flex scroll-px-3 snap-x snap-mandatory gap-6 overflow-x-auto px-3 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
         {categories.map((c, i) => (
           <Reveal as="li" key={c.slug} delay={i * 90} className="w-[132px] shrink-0 snap-start md:w-auto">
             <Link href={`/collections/${c.slug}`} className="group block text-center">

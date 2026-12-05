@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HideOnScroll } from "./HideOnScroll";
+import { MobileMenu } from "./MobileMenu";
 import { ReadyToShipToggle } from "./ReadyToShipToggle";
 
 const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
@@ -20,8 +21,18 @@ const icon = "h-6 w-6 stroke-current fill-none stroke-[1.5]";
 export function Header() {
   return (
     <HideOnScroll className="sticky top-0 z-40 border-b border-neutral-200 bg-white">
-      <div className="site-container grid h-20 grid-cols-[1fr_auto_1fr] items-center">
-        <nav aria-label="Primary" className="flex items-center gap-7 text-sm uppercase tracking-wide">
+      <div className="site-container grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20">
+        <MobileMenu
+          primary={[
+            ...primaryNav.map((l) => ({ label: l, href: `/${l.toLowerCase().replace(/\s+/g, "-")}` })),
+            ...categoryNav.map((c) => ({ label: c.label, href: `/collections/${c.label.toLowerCase().replace(/\s+/g, "-")}` })),
+          ]}
+          secondary={[
+            { label: "Find us", href: "/find-us" },
+            { label: "Account", href: "/account" },
+          ]}
+        />
+        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm uppercase tracking-wide md:flex">
           {primaryNav.map((l) => (
             <Link key={l} href={`/${l.toLowerCase().replace(/\s+/g, "-")}`} className="hover:opacity-60">
               {l}
@@ -37,11 +48,11 @@ export function Header() {
         </nav>
 
         <Link href="/" aria-label="Rafu Calcutta — home" className="justify-self-center">
-          <Image src="/logo.png" alt="Rafu Calcutta" width={166} height={84} priority className="h-14 w-auto" />
+          <Image src="/logo.png" alt="Rafu Calcutta" width={166} height={84} priority className="h-10 w-auto md:h-14" />
         </Link>
 
-        <div className="flex items-center justify-end gap-5">
-          <form role="search" action="/search" className="flex h-10 w-64 overflow-hidden">
+        <div className="flex items-center justify-end gap-4 md:gap-5">
+          <form role="search" action="/search" className="hidden h-10 w-64 overflow-hidden md:flex">
             <input
               name="q"
               placeholder="Search for products"
@@ -71,8 +82,23 @@ export function Header() {
         </div>
       </div>
 
+      <form role="search" action="/search" className="site-container flex h-10 overflow-hidden pb-0 md:hidden">
+        <input
+          name="q"
+          placeholder="Search for products"
+          aria-label="Search"
+          className="min-w-0 flex-1 bg-neutral-100 px-3 text-sm outline-none"
+        />
+        <button className="flex w-10 items-center justify-center bg-black text-white" aria-label="Search">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 stroke-current fill-none stroke-[1.5]" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+        </button>
+      </form>
+
       <nav aria-label="Categories" className="border-t border-neutral-100">
-        <ul className="site-container flex items-center justify-between py-3 text-sm uppercase tracking-wide">
+        <ul className="site-container flex items-center gap-6 overflow-x-auto whitespace-nowrap py-3 text-xs uppercase tracking-wide [scrollbar-width:none] md:justify-between md:gap-0 md:overflow-visible md:text-sm [&::-webkit-scrollbar]:hidden">
           <li>
             <ReadyToShipToggle />
           </li>
