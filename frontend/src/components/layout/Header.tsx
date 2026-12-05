@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
 const categoryNav = [
-  { label: "Ready to ship", highlight: true },
+  { label: "Toggle wear", highlight: true },
   { label: "Jamdani sarees" },
   { label: "Gamcha dresses" },
   { label: "Co-ord sets" },
@@ -26,12 +26,12 @@ export function Header() {
               {l}
             </Link>
           ))}
-          <Link href="/stores" className="flex items-center gap-1.5 normal-case hover:opacity-60">
+          <Link href="/find-us" className="flex items-center gap-1.5 normal-case hover:opacity-60">
             <svg viewBox="0 0 24 24" className="h-5 w-5 stroke-current fill-none stroke-[1.5]" aria-hidden>
               <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" />
               <circle cx="12" cy="10" r="2.5" />
             </svg>
-            Find store
+            Find us
           </Link>
         </nav>
 
