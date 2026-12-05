@@ -26,14 +26,14 @@ const slides: Slide[] = [
     title: "The Jamdani Edit",
     subtitle: "Handwoven in Calcutta",
     cta: "Shop now",
-    href: "/jamdani",
+    href: "/collections/jamdani",
     placeholder: { backgroundColor: "#1d2444", backgroundImage: motif("#d6b36a"), backgroundSize: "56px 56px" },
   },
   {
     title: "Gamcha Wear",
     subtitle: "The everyday check, elevated",
     cta: "Shop now",
-    href: "/gamcha-wear",
+    href: "/collections/gamcha-wear",
     placeholder: {
       backgroundColor: "#5a1d1b",
       backgroundImage:

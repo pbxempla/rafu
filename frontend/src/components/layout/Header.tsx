@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { collectionHref } from "@/lib/slug";
 import { CartButton } from "@/components/cart/CartButton";
 import { HideOnScroll } from "./HideOnScroll";
 import { MobileMenu } from "./MobileMenu";
@@ -25,8 +26,8 @@ export function Header() {
       <div className="site-container grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-20">
         <MobileMenu
           primary={[
-            ...primaryNav.map((l) => ({ label: l, href: `/${l.toLowerCase().replace(/\s+/g, "-")}` })),
-            ...categoryNav.map((c) => ({ label: c.label, href: `/collections/${c.label.toLowerCase().replace(/\s+/g, "-")}` })),
+            ...primaryNav.map((l) => ({ label: l, href: collectionHref(l) })),
+            ...categoryNav.map((c) => ({ label: c.label, href: collectionHref(c.label) })),
           ]}
           secondary={[
             { label: "Find us", href: "/find-us" },
@@ -35,7 +36,7 @@ export function Header() {
         />
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm uppercase tracking-wide md:flex">
           {primaryNav.map((l) => (
-            <Link key={l} href={`/${l.toLowerCase().replace(/\s+/g, "-")}`} className="hover:opacity-60">
+            <Link key={l} href={collectionHref(l)} className="hover:opacity-60">
               {l}
             </Link>
           ))}
@@ -101,7 +102,7 @@ export function Header() {
           {categoryNav.map((c) => (
             <li key={c.label}>
               <Link
-                href={`/collections/${c.label.toLowerCase().replace(/\s+/g, "-")}`}
+                href={collectionHref(c.label)}
                 className="hover:opacity-60"
               >
                 {c.label}

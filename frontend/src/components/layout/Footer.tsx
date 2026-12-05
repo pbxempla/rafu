@@ -7,10 +7,10 @@ const columns: { title: string; links: [string, string][] }[] = [
   {
     title: "Shop",
     links: [
-      ["Women", "/women"],
-      ["Men", "/men"],
-      ["Jamdani", "/jamdani"],
-      ["Gamcha wear", "/gamcha-wear"],
+      ["Women", "/collections/women"],
+      ["Men", "/collections/men"],
+      ["Jamdani", "/collections/jamdani"],
+      ["Gamcha wear", "/collections/gamcha-wear"],
       ["Ready to ship", "/collections/ready-to-ship"],
       ["Bestsellers", "/collections/bestsellers"],
       ["Sale", "/collections/sale"],
@@ -45,33 +45,33 @@ const linkRows: { title: string; links: [string, string][] }[] = [
   {
     title: "Latest collection",
     links: [
-      ["The Jamdani Edit", "/collections/jamdani-edit"],
-      ["Gamcha Reimagined", "/collections/gamcha-reimagined"],
-      ["Festive Edit", "/collections/festive"],
+      ["The Jamdani Edit", "/collections/jamdani"],
+      ["Gamcha Reimagined", "/collections/gamcha-wear"],
+      ["Gifting", "/collections/gifting"],
     ],
   },
   {
     title: "New arrivals",
     links: [
-      ["Latest sarees", "/collections/new-sarees"],
-      ["Latest dresses", "/collections/new-dresses"],
-      ["Latest co-ord sets", "/collections/new-co-ord-sets"],
+      ["Latest sarees", "/collections/jamdani-sarees"],
+      ["Latest dresses", "/collections/gamcha-dresses"],
+      ["New arrivals", "/collections/new"],
     ],
   },
   {
     title: "Best sellers",
     links: [
-      ["Best selling jamdani", "/collections/bestselling-jamdani"],
-      ["Best selling gamcha wear", "/collections/bestselling-gamcha"],
+      ["Best selling jamdani", "/collections/jamdani"],
+      ["Best selling gamcha wear", "/collections/gamcha-wear"],
     ],
   },
   {
     title: "Quick links",
     links: [
-      ["Sarees", "/collections/sarees"],
+      ["Sarees", "/collections/jamdani-sarees"],
       ["Dupattas & stoles", "/collections/dupattas-stoles"],
-      ["Wedding guest", "/collections/wedding-guest"],
-      ["Gifting", "/gifting"],
+      ["Co-ord sets", "/collections/co-ord-sets"],
+      ["Gifting", "/collections/gifting"],
       ["Sale", "/collections/sale"],
     ],
   },
