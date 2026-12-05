@@ -76,15 +76,15 @@ export function ProductView({
                 onClick={() => setView(v)}
                 aria-label={`View ${v + 1}`}
                 aria-current={view === v}
-                className={`block w-16 overflow-hidden ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
+                className={`block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
               >
-                <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[3/4]" />
+                <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
               </button>
             </li>
           ))}
         </ul>
         <div className="group relative flex-1 overflow-hidden">
-          <ProductArt product={product} hex={colour.hex} view={view} className={`${page ? "aspect-[3/4]" : "aspect-square md:aspect-[3/4]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
+          <ProductArt product={product} hex={colour.hex} view={view} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
           {product.readyToShip && (
             <span className="absolute left-3 top-3 bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.15em]">Ready to ship</span>
           )}
@@ -97,7 +97,7 @@ export function ProductView({
         <h1 className={`mt-2 font-serif leading-tight ${page ? "text-3xl md:text-4xl" : "text-2xl"}`}>{product.name}</h1>
 
         <p className="mt-4 flex items-baseline gap-3">
-          <span className="text-xl">{formatINR(product.price)}</span>
+          <span className="text-xl tabular-nums">{formatINR(product.price)}</span>
           {product.compareAt && (
             <>
               <span className="text-neutral-400 line-through">{formatINR(product.compareAt)}</span>

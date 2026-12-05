@@ -155,7 +155,7 @@ export function BannerSlider() {
             onClick={b.fn}
             className={`absolute top-1/2 ${b.side} z-10 flex h-11 w-9 -translate-y-1/2 items-center justify-center bg-white text-black md:h-[50px] md:w-[52px]`}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[1.2]" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[1.5]" aria-hidden>
               <path d={b.path} />
             </svg>
           </button>

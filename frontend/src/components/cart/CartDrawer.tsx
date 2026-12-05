@@ -52,7 +52,7 @@ export function CartDrawer() {
             <div className="shrink-0 border-b border-neutral-100 px-5 py-4">
               <FreeShippingBar subtotal={subtotal} />
             </div>
-            <ul className="flex-1 divide-y divide-neutral-100 overflow-y-auto px-5">
+            <ul className="flex-1 divide-y divide-neutral-100 overflow-y-auto overscroll-contain px-5">
               {items.map((i) => (
                 <CartLine key={i.key} item={i} onNavigate={() => cart.closeDrawer()} />
               ))}
@@ -60,7 +60,7 @@ export function CartDrawer() {
             <div className="shrink-0 border-t border-neutral-200 bg-neutral-50 px-5 py-5">
               <p className="flex justify-between text-sm">
                 <span>Subtotal</span>
-                <span>{formatINR(subtotal)}</span>
+                <span className="tabular-nums">{formatINR(subtotal)}</span>
               </p>
               <p className="mt-1 text-xs text-neutral-500">Shipping and taxes are calculated at checkout.</p>
               <Link href="/checkout" onClick={() => cart.closeDrawer()} className="mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">

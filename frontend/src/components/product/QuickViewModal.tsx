@@ -27,7 +27,7 @@ export function QuickViewModal({ product, onClose }: { product: Product; onClose
         role="dialog"
         aria-modal="true"
         aria-label={`Quick view: ${product.name}`}
-        className="animate-[modal-in_500ms_cubic-bezier(.22,1,.36,1)] relative max-h-[92vh] w-full max-w-5xl overflow-y-auto bg-white p-5 md:p-8"
+        className="animate-[modal-in_500ms_cubic-bezier(.22,1,.36,1)] relative max-h-[92vh] w-full max-w-5xl overflow-y-auto overscroll-contain bg-white p-5 md:p-8"
       >
         <button ref={closeRef} type="button" aria-label="Close quick view" onClick={onClose} className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center bg-white/90 hover:bg-neutral-100">
           <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[1.5]" aria-hidden>

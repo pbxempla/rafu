@@ -91,7 +91,7 @@ export default function CartPage() {
                   <Stepper item={i} />
                   <span className="md:hidden">{formatINR(i.price * i.qty)}</span>
                 </div>
-                <p className="hidden text-right md:block">{formatINR(i.price * i.qty)}</p>
+                <p className="hidden text-right tabular-nums md:block">{formatINR(i.price * i.qty)}</p>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ export default function CartPage() {
 
         <aside className="h-fit bg-neutral-50 p-6 md:sticky md:top-28 md:p-8" aria-label="Order summary">
           <h2 className="mb-5 text-xs uppercase tracking-[0.2em]">Order summary</h2>
-          <dl className="space-y-3 text-sm">
+          <dl className="space-y-3 text-sm tabular-nums">
             <div className="flex justify-between">
               <dt>Subtotal</dt>
               <dd>{formatINR(subtotal)}</dd>

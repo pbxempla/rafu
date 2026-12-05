@@ -135,7 +135,7 @@ const features: { label: string; icon: ReactNode }[] = [
   {
     label: "24x7 customer support",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.3]" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.5]" aria-hidden>
         <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
         <rect x="3" y="13" width="4" height="6" rx="1.5" />
         <rect x="17" y="13" width="4" height="6" rx="1.5" />
@@ -146,7 +146,7 @@ const features: { label: string; icon: ReactNode }[] = [
   {
     label: "Free shipping*",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.3]" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.5]" aria-hidden>
         <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" />
         <circle cx="7" cy="17.5" r="1.8" />
         <circle cx="17" cy="17.5" r="1.8" />
@@ -156,7 +156,7 @@ const features: { label: string; icon: ReactNode }[] = [
   {
     label: "Easy returns*",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.3]" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.5]" aria-hidden>
         <path d="M5 8h10a5 5 0 0 1 0 10H8" />
         <path d="M8 4 4 8l4 4" />
       </svg>
@@ -165,7 +165,7 @@ const features: { label: string; icon: ReactNode }[] = [
   {
     label: "Custom fitting",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.3]" aria-hidden>
+      <svg viewBox="0 0 24 24" className="h-7 w-7 fill-none stroke-current stroke-[1.5]" aria-hidden>
         <path d="M3 16 16 3l5 5L8 21l-5 0Z" />
         <path d="m7 12 2 2M10 9l2 2M13 6l2 2" />
       </svg>
@@ -177,7 +177,7 @@ export function Footer() {
   return (
     <footer className="mt-20 bg-neutral-100 text-neutral-700">
       <div className="site-container py-14">
-        <Reveal className="grid gap-10 md:grid-cols-[1fr_1fr_1fr_1.2fr]">
+        <Reveal className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1fr_1fr_1fr_1.2fr] md:gap-x-10">
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-black">{col.title}</h3>
@@ -193,7 +193,7 @@ export function Footer() {
             </nav>
           ))}
 
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-black">Follow us</h3>
             <ul className="flex gap-3">
               {social.map((s) => (

@@ -10,7 +10,7 @@ export function ReadyToShipToggle() {
       role="switch"
       aria-checked={readyToShip}
       onClick={() => setReadyToShip(!readyToShip)}
-      className="flex items-center gap-2 uppercase tracking-wide"
+      className="flex items-center gap-2 whitespace-nowrap uppercase tracking-wide"
     >
       <span
         className={`relative h-5 w-9 rounded-full transition-colors ${

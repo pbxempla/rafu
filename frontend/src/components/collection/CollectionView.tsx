@@ -159,7 +159,7 @@ export function CollectionView({ products }: { products: Product[] }) {
   return (
     <div className="grid gap-10 md:grid-cols-[220px_1fr] lg:grid-cols-[250px_1fr]">
       <aside className="hidden md:block" aria-label="Filters">
-        <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2" data-lenis-prevent>
+        <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto overscroll-contain pr-2" data-lenis-prevent>
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-xs uppercase tracking-[0.25em]">Filters</h2>
             {active > 0 && (
@@ -216,7 +216,7 @@ export function CollectionView({ products }: { products: Product[] }) {
                   </svg>
                 </button>
               </div>
-              <div className="flex-1 overflow-y-auto px-5 py-6">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
                 <FilterPanel products={products} filters={filters} setFilters={setFilters} />
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-neutral-200 p-4">

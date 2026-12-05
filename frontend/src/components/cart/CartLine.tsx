@@ -28,7 +28,7 @@ export function CartLine({ item, onNavigate }: { item: CartItem; onNavigate?: ()
               +
             </button>
           </div>
-          <span>{formatINR(item.price * item.qty)}</span>
+          <span className="tabular-nums">{formatINR(item.price * item.qty)}</span>
         </div>
         <button type="button" onClick={() => cart.remove(item.key)} className="mt-2 self-start text-xs text-neutral-500 underline underline-offset-4 hover:text-black">
           Remove

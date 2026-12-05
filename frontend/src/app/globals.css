@@ -10,14 +10,16 @@ html { color-scheme: light; }
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 @keyframes marquee {
@@ -29,7 +31,9 @@ body {
   width: max-content;
   animation: marquee 35s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
@@ -71,3 +75,23 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[fade-in"], [class*="animate-[modal-in"] { animation: none !important; }
 }
+
+/* Typography */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+/* Icons: stroke widths render at their stated pixel value regardless of icon size */
+svg.fill-none * { vector-effect: non-scaling-stroke; }
+
+/* Touch: no grey flash behind controls that draw their own pressed state */
+button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+
+/* Keyboard focus */
+:where(a, button, summary, [role="switch"], [tabindex]):focus-visible {
+  outline: 2px solid #762826;
+  outline-offset: 3px;
+}
+:where(input, select, textarea):focus-visible { outline: 2px solid #762826; outline-offset: 1px; }
+
+/* Images: 1px pure-black inset outline (better-ui) */
+.content-image { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }

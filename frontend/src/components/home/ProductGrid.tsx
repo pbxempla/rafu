@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/Reveal";
 import { useReadyToShip } from "@/components/ReadyToShipContext";
@@ -7,12 +8,15 @@ import { products } from "@/lib/products";
 
 export function ProductGrid() {
   const { readyToShip } = useReadyToShip();
-  const items = readyToShip ? products.filter((p) => p.readyToShip) : products;
+  const all = readyToShip ? products.filter((p) => p.readyToShip) : products;
+  const items = all.slice(0, 8);
   return (
-    <section className="site-container py-10">
-      <Reveal className="mb-6 flex items-baseline justify-between">
-        <h2 className="text-lg uppercase tracking-[0.08em]">{readyToShip ? "Ready to ship" : "Latest arrivals"}</h2>
-        <span className="text-sm text-neutral-500">{items.length} products</span>
+    <section className="site-container pb-12 md:pb-16" aria-labelledby="latest-heading">
+      <Reveal className="mb-10 text-center md:mb-14">
+        <h2 id="latest-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
+          {readyToShip ? "Ready to ship" : "Latest arrivals"}
+        </h2>
+        <span className="mx-auto mt-4 block h-px w-16 bg-[#762826]" />
       </Reveal>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
         {items.map((p, i) => (
@@ -21,6 +25,14 @@ export function ProductGrid() {
           </Reveal>
         ))}
       </ul>
+      <div className="mt-12 text-center">
+        <Link
+          href={readyToShip ? "/collections/ready-to-ship" : "/collections/all"}
+          className="inline-block border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white"
+        >
+          View all {all.length} products
+        </Link>
+      </div>
     </section>
   );
 }

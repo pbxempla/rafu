@@ -110,7 +110,7 @@ export default function CheckoutPage() {
           <CartLine key={i.key} item={i} />
         ))}
       </ul>
-      <dl className="space-y-2 border-t border-neutral-200 pt-5 text-sm">
+      <dl className="space-y-2 border-t border-neutral-200 pt-5 text-sm tabular-nums">
         <div className="flex justify-between">
           <dt>Subtotal</dt>
           <dd>{formatINR(subtotal)}</dd>

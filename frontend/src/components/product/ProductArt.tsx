@@ -40,7 +40,7 @@ export function ProductArt({
   className?: string;
 }) {
   return (
-    <div role="img" aria-label={product.name} className={`relative overflow-hidden ${className}`}>
+    <div role="img" aria-label={product.name} className={`content-image relative overflow-hidden ${className}`}>
       <div className="absolute inset-0 transition-colors duration-500" style={artStyle(product.art, hex, view)} />
       <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/20" />
     </div>

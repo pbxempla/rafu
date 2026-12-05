@@ -95,7 +95,7 @@ export function Header() {
       </form>
 
       <nav aria-label="Categories" className="border-t border-neutral-100">
-        <ul className="site-container flex items-center gap-6 overflow-x-auto whitespace-nowrap py-3 text-xs uppercase tracking-wide [scrollbar-width:none] md:justify-between md:gap-0 md:overflow-visible md:text-sm [&::-webkit-scrollbar]:hidden">
+        <ul className="site-container flex items-center gap-6 overflow-x-auto overscroll-x-contain whitespace-nowrap py-3 [&>li]:shrink-0 text-xs uppercase tracking-wide [scrollbar-width:none] md:justify-between md:gap-0 md:overflow-visible md:text-sm [&::-webkit-scrollbar]:hidden">
           <li>
             <ReadyToShipToggle />
           </li>

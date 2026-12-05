@@ -28,14 +28,14 @@ export function ProductCard({ product }: { product: Product }) {
         <button
           type="button"
           onClick={() => setQuick(true)}
-          className="absolute inset-x-0 bottom-0 bg-white/95 py-3 text-xs uppercase tracking-[0.2em] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-black hover:text-white md:translate-y-full md:group-hover:translate-y-0 md:group-focus-within:translate-y-0"
+          className="absolute bottom-2 right-2 bg-white/95 px-3 py-2 text-[11px] uppercase tracking-[0.15em] transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-black hover:text-white md:inset-x-0 md:bottom-0 md:right-auto md:translate-y-full md:px-0 md:py-3 md:text-xs md:tracking-[0.2em] md:group-hover:translate-y-0 md:group-focus-within:translate-y-0"
         >
           Quick view
         </button>
       </div>
       <Link href={href} className="mt-3 block">
         <p className="text-sm">{product.name}</p>
-        <p className="mt-0.5 text-sm text-neutral-500">
+        <p className="mt-0.5 text-sm tabular-nums text-neutral-500">
           {formatINR(product.price)}
           {product.compareAt && <span className="ml-2 line-through opacity-60">{formatINR(product.compareAt)}</span>}
         </p>

@@ -31,7 +31,7 @@ const categories: Category[] = [
 
 export function BrowseCategories() {
   return (
-    <section className="site-container py-14 md:py-20" aria-labelledby="browse-heading">
+    <section className="site-container py-12 md:py-16" aria-labelledby="browse-heading">
       <Reveal className="mb-10 text-center md:mb-14">
         <h2 id="browse-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
           Browse our best designs
@@ -43,7 +43,7 @@ export function BrowseCategories() {
         {categories.map((c, i) => (
           <Reveal as="li" key={c.slug} delay={i * 90} className="w-[132px] shrink-0 snap-start md:w-auto">
             <Link href={`/collections/${c.slug}`} className="group block text-center">
-              <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full ring-1 ring-black/10 ring-offset-4 ring-offset-white transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:ring-[#762826]">
+              <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-full border border-transparent ring-1 ring-black/10 ring-offset-4 ring-offset-white transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:ring-[#762826]">
                 <div
                   className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
                   style={c.image ? undefined : c.placeholder}

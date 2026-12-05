@@ -55,7 +55,7 @@ export function MobileMenu({ primary, secondary }: { primary: MobileLink[]; seco
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className={`absolute inset-y-0 left-0 flex w-[84%] max-w-sm flex-col overflow-y-auto bg-white transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+              className={`absolute inset-y-0 left-0 flex w-[84%] max-w-sm flex-col overflow-y-auto overscroll-contain bg-white transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
                 open ? "translate-x-0" : "-translate-x-full"
               }`}
             >
