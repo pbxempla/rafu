@@ -34,3 +34,13 @@ body {
   .marquee-track { animation: none; }
 }
 
+
+/* Shared content width: matches the banner slider (94% of viewport, capped at its 1440px-viewport width). */
+.site-container {
+  margin-inline: auto;
+  width: calc(100% - 1.5rem);
+  max-width: 1354px;
+}
+@media (min-width: 768px) {
+  .site-container { width: 94%; }
+}

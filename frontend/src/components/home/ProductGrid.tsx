@@ -9,7 +9,7 @@ export function ProductGrid() {
   const { readyToShip } = useReadyToShip();
   const items = readyToShip ? mockProducts.filter((p) => p.readyToShip) : mockProducts;
   return (
-    <section className="mx-auto max-w-[1440px] px-6 py-10">
+    <section className="site-container py-10">
       <div className="mb-6 flex items-baseline justify-between">
         <h2 className="text-lg uppercase tracking-widest">{readyToShip ? "Ready to ship" : "Latest arrivals"}</h2>
         <span className="text-sm text-neutral-500">{items.length} products</span>
