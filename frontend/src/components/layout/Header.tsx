@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const primaryNav = ["Women", "Men", "Bridal", "Gifting"];
@@ -34,9 +35,8 @@ export function Header() {
           </Link>
         </nav>
 
-        <Link href="/" className="font-serif text-3xl tracking-[0.25em] uppercase">
-          Rafu
-          <span className="block text-center text-[10px] tracking-[0.5em]">Calcutta</span>
+        <Link href="/" aria-label="Rafu Calcutta — home" className="justify-self-center">
+          <Image src="/logo.png" alt="Rafu Calcutta" width={166} height={84} priority className="h-14 w-auto" />
         </Link>
 
         <div className="flex items-center justify-end gap-5">
