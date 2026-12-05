@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ReadyToShipToggle } from "./ReadyToShipToggle";
 
 const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
 const categoryNav = [
-  { label: "Toggle wear", highlight: true },
   { label: "Jamdani sarees" },
   { label: "Gamcha dresses" },
   { label: "Co-ord sets" },
@@ -72,15 +72,14 @@ export function Header() {
 
       <nav aria-label="Categories" className="border-t border-neutral-100">
         <ul className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-3 text-sm uppercase tracking-wide">
+          <li>
+            <ReadyToShipToggle />
+          </li>
           {categoryNav.map((c) => (
             <li key={c.label}>
               <Link
                 href={`/collections/${c.label.toLowerCase().replace(/\s+/g, "-")}`}
-                className={
-                  c.highlight
-                    ? "bg-[#762826] px-2 py-1 text-white"
-                    : "hover:opacity-60"
-                }
+                className="hover:opacity-60"
               >
                 {c.label}
               </Link>
