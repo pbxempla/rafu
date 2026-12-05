@@ -12,7 +12,7 @@ import { totals } from "@/lib/totals";
 
 function Stepper({ item }: { item: CartItem }) {
   return (
-    <div className="inline-flex items-center border border-neutral-300">
+    <div className="rounded overflow-hidden inline-flex items-center border border-neutral-300">
       <button type="button" aria-label={`Decrease quantity of ${item.name}`} onClick={() => cart.setQty(item.key, item.qty - 1)} className="h-10 w-10 hover:bg-neutral-100">
         −
       </button>
@@ -38,10 +38,10 @@ export default function CartPage() {
         <h1 className="font-serif text-3xl md:text-4xl">Your bag is empty</h1>
         <p className="mt-3 max-w-sm text-neutral-500">When you add something, it will show up here.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/collections/all" className="bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
+          <Link href="/collections/all" className="rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
             Shop all products
           </Link>
-          <Link href="/collections/ready-to-ship" className="border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-black hover:text-white">
+          <Link href="/collections/ready-to-ship" className="rounded border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-black hover:text-white">
             Ready to ship
           </Link>
         </div>
@@ -57,7 +57,7 @@ export default function CartPage() {
 
       <div className="grid gap-10 md:grid-cols-[1.6fr_1fr] md:gap-14">
         <section aria-label="Items in your bag">
-          <div className="mb-6 bg-neutral-50 p-5">
+          <div className="rounded-md mb-6 bg-neutral-50 p-5">
             <FreeShippingBar subtotal={subtotal} />
           </div>
 
@@ -101,7 +101,7 @@ export default function CartPage() {
           </Link>
         </section>
 
-        <aside className="h-fit bg-neutral-50 p-6 md:sticky md:top-28 md:p-8" aria-label="Order summary">
+        <aside className="rounded-md h-fit bg-neutral-50 p-6 md:sticky md:top-28 md:p-8" aria-label="Order summary">
           <h2 className="mb-5 text-xs uppercase tracking-[0.2em]">Order summary</h2>
           <dl className="space-y-3 text-sm tabular-nums">
             <div className="flex justify-between">
@@ -118,7 +118,7 @@ export default function CartPage() {
             </div>
           </dl>
           <p className="mt-2 text-xs text-neutral-500">Inclusive of all taxes.</p>
-          <Link href="/checkout" className="mt-6 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <Link href="/checkout" className="rounded mt-6 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
             Checkout
           </Link>
           <ul className="mt-6 space-y-2 border-t border-neutral-200 pt-5 text-xs text-neutral-500">

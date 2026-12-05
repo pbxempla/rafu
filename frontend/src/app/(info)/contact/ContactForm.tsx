@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-const field = "w-full border border-neutral-300 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-black";
+const field = "rounded w-full border border-neutral-300 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-black";
 
 /** No backend yet: the form opens the visitor's email app with the message filled in. */
 export function ContactForm() {
@@ -37,7 +37,7 @@ export function ContactForm() {
         <label htmlFor="message" className="mb-1.5 block text-xs uppercase tracking-[0.15em] text-neutral-600">Message</label>
         <textarea id="message" name="message" required rows={6} className={field} />
       </div>
-      <button type="submit" className="bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+      <button type="submit" className="rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
         Send message
       </button>
       {sent && (

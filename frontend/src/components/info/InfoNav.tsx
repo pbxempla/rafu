@@ -66,7 +66,7 @@ export function InfoNav() {
         <select
           value={path}
           onChange={(e) => router.push(e.target.value)}
-          className="w-full border border-neutral-300 bg-white px-4 py-3 text-sm"
+          className="rounded w-full border border-neutral-300 bg-white px-4 py-3 text-sm"
           aria-label="Choose a help page"
         >
           {infoGroups.flatMap((g) => g.links).map(([label, href]) => (

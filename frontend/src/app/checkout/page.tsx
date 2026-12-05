@@ -24,7 +24,7 @@ const RULES: Record<string, (v: string) => string | null> = {
 const ORDER = Object.keys(RULES);
 
 const input = (bad: boolean) =>
-  `w-full border bg-white px-4 py-3.5 text-sm outline-none transition focus:border-black ${bad ? "border-[#b3261e]" : "border-neutral-300"}`;
+  `rounded w-full border bg-white px-4 py-3.5 text-sm outline-none transition focus:border-black ${bad ? "border-[#b3261e]" : "border-neutral-300"}`;
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
@@ -96,7 +96,7 @@ export default function CheckoutPage() {
       <main className="site-container flex flex-col items-center py-24 text-center">
         <h1 className="font-serif text-3xl md:text-4xl">Your bag is empty</h1>
         <p className="mt-3 text-neutral-500">Add something to your bag to check out.</p>
-        <Link href="/collections/all" className="mt-8 bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
+        <Link href="/collections/all" className="rounded mt-8 bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
           Shop all products
         </Link>
       </main>
@@ -136,7 +136,7 @@ export default function CheckoutPage() {
     <main className="site-container py-8 md:py-12">
       <h1 className="mb-8 font-serif text-3xl tracking-[0.04em] md:text-4xl">Checkout</h1>
 
-      <details className="mb-8 bg-neutral-50 md:hidden">
+      <details className="rounded-md mb-8 bg-neutral-50 md:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between p-5 text-sm">
           <span>Show order summary</span>
           <span>{formatINR(total)}</span>
@@ -154,8 +154,8 @@ export default function CheckoutPage() {
               <input {...props("email")} type="email" autoComplete="email" inputMode="email" />
             </Field>
             <Field id="phone" label="Mobile number" error={errors.phone}>
-              <div className="flex">
-                <span className="flex items-center border border-r-0 border-neutral-300 bg-neutral-50 px-4 text-sm text-neutral-600">+91</span>
+              <div className="flex [&>:first-child]:rounded-r-none [&>:last-child]:rounded-l-none">
+                <span className="flex items-center rounded-l border border-r-0 border-neutral-300 bg-neutral-50 px-4 text-sm text-neutral-600">+91</span>
                 <input {...props("phone")} type="tel" autoComplete="tel-national" inputMode="numeric" maxLength={10} />
               </div>
             </Field>
@@ -199,7 +199,7 @@ export default function CheckoutPage() {
 
           <fieldset>
             <legend className={h}>Delivery</legend>
-            <div className="border border-black p-5 text-sm">
+            <div className="rounded-md border border-black p-5 text-sm">
               <p className="flex justify-between">
                 <span>Standard delivery</span>
                 <span>{fee === 0 ? "Free" : formatINR(fee)}</span>
@@ -212,7 +212,7 @@ export default function CheckoutPage() {
 
           <fieldset>
             <legend className={h}>Payment</legend>
-            <div className="divide-y divide-neutral-200 border border-neutral-300">
+            <div className="rounded-md overflow-hidden divide-y divide-neutral-200 border border-neutral-300">
               {paymentMethods.map((m) => (
                 <label key={m.id} className={`flex cursor-pointer items-start gap-4 p-5 text-sm ${payment === m.id ? "bg-neutral-50" : ""}`}>
                   <input type="radio" name="payment" value={m.id} checked={payment === m.id} onChange={() => setPayment(m.id)} className="mt-1 accent-black" />
@@ -248,7 +248,7 @@ export default function CheckoutPage() {
           </div>
 
           <div>
-            <button type="submit" className="w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+            <button type="submit" className="rounded w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
               Place order · {formatINR(total)}
             </button>
             {notice && (
@@ -259,7 +259,7 @@ export default function CheckoutPage() {
           </div>
         </form>
 
-        <aside className="hidden h-fit bg-neutral-50 p-8 md:sticky md:top-28 md:block" aria-label="Order summary">
+        <aside className="rounded-md hidden h-fit bg-neutral-50 p-8 md:sticky md:top-28 md:block" aria-label="Order summary">
           <h2 className="mb-2 text-xs uppercase tracking-[0.2em]">Order summary</h2>
           <Summary rows={summaryRows} />
         </aside>

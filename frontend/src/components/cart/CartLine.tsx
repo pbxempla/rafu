@@ -19,7 +19,7 @@ export function CartLine({ item, onNavigate }: { item: CartItem; onNavigate?: ()
           {item.colour} · {item.size}
         </p>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <div className="flex items-center border border-neutral-300">
+          <div className="rounded overflow-hidden flex items-center border border-neutral-300">
             <button type="button" aria-label="Decrease quantity" onClick={() => cart.setQty(item.key, item.qty - 1)} className="h-8 w-8 hover:bg-neutral-100">
               −
             </button>

@@ -28,7 +28,7 @@ export function ProductGrid() {
       <div className="mt-12 text-center">
         <Link
           href={readyToShip ? "/collections/ready-to-ship" : "/collections/all"}
-          className="inline-block border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white"
+          className="rounded inline-block border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white"
         >
           View all {all.length} products
         </Link>

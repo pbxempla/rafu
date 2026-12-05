@@ -70,7 +70,7 @@ function FilterPanel({
                 type="button"
                 aria-pressed={filters.sizes.includes(s)}
                 onClick={() => setFilters({ ...filters, sizes: toggle(filters.sizes, s) })}
-                className={`min-w-11 border px-3 py-2 text-sm transition ${filters.sizes.includes(s) ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"}`}
+                className={`rounded min-w-11 border px-3 py-2 text-sm transition ${filters.sizes.includes(s) ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"}`}
               >
                 {s}
               </button>
@@ -146,7 +146,7 @@ export function CollectionView({ products }: { products: Product[] }) {
   const sortSelect = (
     <label className="flex items-center gap-3 text-sm">
       <span className="text-xs uppercase tracking-[0.2em] text-neutral-500 max-md:hidden">Sort</span>
-      <select value={sort} onChange={(e) => setSort(e.target.value)} className="border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-black" aria-label="Sort products">
+      <select value={sort} onChange={(e) => setSort(e.target.value)} className="rounded border border-neutral-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-black" aria-label="Sort products">
         {SORTS.map((s) => (
           <option key={s.id} value={s.id}>
             {s.label}
@@ -178,7 +178,7 @@ export function CollectionView({ products }: { products: Product[] }) {
             {items.length} {items.length === 1 ? "product" : "products"}
           </p>
           <div className="flex items-center gap-3">
-            <button type="button" onClick={() => setDrawer(true)} className="flex items-center gap-2 border border-neutral-300 px-4 py-2.5 text-sm md:hidden">
+            <button type="button" onClick={() => setDrawer(true)} className="rounded flex items-center gap-2 border border-neutral-300 px-4 py-2.5 text-sm md:hidden">
               Filter{active > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#762826] text-[10px] text-white">{active}</span>}
             </button>
             {sortSelect}
@@ -188,7 +188,7 @@ export function CollectionView({ products }: { products: Product[] }) {
         {items.length === 0 ? (
           <div className="py-24 text-center">
             <p className="font-serif text-2xl">No products match these filters</p>
-            <button type="button" onClick={clear} className="mt-6 border border-black px-8 py-3 text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white">
+            <button type="button" onClick={clear} className="rounded mt-6 border border-black px-8 py-3 text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white">
               Clear filters
             </button>
           </div>
@@ -207,7 +207,7 @@ export function CollectionView({ products }: { products: Product[] }) {
         createPortal(
           <div className="fixed inset-0 z-[70] md:hidden" data-lenis-prevent>
             <div className="animate-[fade-in_300ms_ease-out] absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
-            <div role="dialog" aria-modal="true" aria-label="Filters" className="animate-[modal-in_500ms_cubic-bezier(.22,1,.36,1)] absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col bg-white">
+            <div role="dialog" aria-modal="true" aria-label="Filters" className="animate-[modal-in_500ms_cubic-bezier(.22,1,.36,1)] rounded-t-md absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col bg-white">
               <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
                 <h2 className="text-xs uppercase tracking-[0.25em]">Filters</h2>
                 <button type="button" aria-label="Close filters" onClick={() => setDrawer(false)} className="-mr-2 flex h-10 w-10 items-center justify-center">
@@ -220,10 +220,10 @@ export function CollectionView({ products }: { products: Product[] }) {
                 <FilterPanel products={products} filters={filters} setFilters={setFilters} />
               </div>
               <div className="grid grid-cols-2 gap-3 border-t border-neutral-200 p-4">
-                <button type="button" onClick={clear} className="border border-black py-3.5 text-xs uppercase tracking-[0.2em]">
+                <button type="button" onClick={clear} className="rounded border border-black py-3.5 text-xs uppercase tracking-[0.2em]">
                   Clear
                 </button>
-                <button type="button" onClick={() => setDrawer(false)} className="bg-black py-3.5 text-xs uppercase tracking-[0.2em] text-white">
+                <button type="button" onClick={() => setDrawer(false)} className="rounded bg-black py-3.5 text-xs uppercase tracking-[0.2em] text-white">
                   Show {items.length}
                 </button>
               </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { collectionHref } from "@/lib/slug";
+import { WishlistLink } from "@/components/wishlist/WishlistLink";
 import { CartButton } from "@/components/cart/CartButton";
 import { HideOnScroll } from "./HideOnScroll";
 import { MobileMenu } from "./MobileMenu";
@@ -54,7 +55,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center justify-end gap-4 md:gap-5">
-          <form role="search" action="/search" className="hidden h-10 w-64 overflow-hidden md:flex">
+          <form role="search" action="/search" className="rounded hidden h-10 w-64 overflow-hidden md:flex">
             <input
               name="q"
               placeholder="Search for products"
@@ -75,11 +76,12 @@ export function Header() {
               <path d="M6.5 18.5c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5" />
             </svg>
           </Link>
+          <WishlistLink />
           <CartButton />
         </div>
       </div>
 
-      <form role="search" action="/search" className="site-container flex h-10 overflow-hidden pb-0 md:hidden">
+      <form role="search" action="/search" className="rounded site-container flex h-10 overflow-hidden pb-0 md:hidden">
         <input
           name="q"
           placeholder="Search for products"

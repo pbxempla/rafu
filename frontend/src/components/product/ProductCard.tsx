@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/products";
 import { ProductArt } from "./ProductArt";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { QuickViewModal } from "./QuickViewModal";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -14,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group">
-      <div className="relative overflow-hidden">
+      <div className="rounded relative overflow-hidden">
         <Link href={href} aria-label={product.name} className="block">
           <ProductArt
             product={product}
@@ -22,13 +23,14 @@ export function ProductCard({ product }: { product: Product }) {
             className="aspect-[3/4] transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
           />
         </Link>
+        <WishlistButton productId={product.id} name={product.name} />
         {product.readyToShip && (
-          <span className="pointer-events-none absolute left-2 top-2 bg-white px-2 py-0.5 text-[10px] uppercase tracking-wide">Ready to ship</span>
+          <span className="rounded-sm pointer-events-none absolute left-2 top-2 bg-white px-2 py-0.5 text-[10px] uppercase tracking-wide">Ready to ship</span>
         )}
         <button
           type="button"
           onClick={() => setQuick(true)}
-          className="absolute bottom-2 right-2 bg-white/95 px-3 py-2 text-[11px] uppercase tracking-[0.15em] transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-black hover:text-white md:inset-x-0 md:bottom-0 md:right-auto md:translate-y-full md:px-0 md:py-3 md:text-xs md:tracking-[0.2em] md:group-hover:translate-y-0 md:group-focus-within:translate-y-0"
+          className="rounded absolute bottom-2 right-2 bg-white/95 px-3 py-2 text-[11px] uppercase tracking-[0.15em] transition-[transform,background-color,color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:bg-black hover:text-white md:bottom-0 md:left-0 md:right-0 md:translate-y-full md:px-0 md:py-3 md:text-xs md:tracking-[0.2em] md:group-hover:translate-y-0 md:group-focus-within:translate-y-0"
         >
           Quick view
         </button>

@@ -43,7 +43,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           <p className="mt-3 text-neutral-600">{q ? "Check the spelling, or try a broader word like “saree” or “dress”." : "Type a product, fabric or colour in the search box."}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm">
             {[["Jamdani sarees", "jamdani-sarees"], ["Gamcha dresses", "gamcha-dresses"], ["New arrivals", "new"], ["Bestsellers", "bestsellers"]].map(([l, s]) => (
-              <Link key={s} href={`/collections/${s}`} className="border border-neutral-300 px-5 py-2.5 transition-colors hover:border-black">
+              <Link key={s} href={`/collections/${s}`} className="rounded border border-neutral-300 px-5 py-2.5 transition-colors hover:border-black">
                 {l}
               </Link>
             ))}

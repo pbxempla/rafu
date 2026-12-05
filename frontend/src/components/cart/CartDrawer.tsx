@@ -43,7 +43,7 @@ export function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
             <p className="font-serif text-2xl">Your bag is empty</p>
-            <button type="button" onClick={() => cart.closeDrawer()} className="border border-black px-8 py-3 text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white">
+            <button type="button" onClick={() => cart.closeDrawer()} className="rounded border border-black px-8 py-3 text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white">
               Continue shopping
             </button>
           </div>
@@ -63,7 +63,7 @@ export function CartDrawer() {
                 <span className="tabular-nums">{formatINR(subtotal)}</span>
               </p>
               <p className="mt-1 text-xs text-neutral-500">Shipping and taxes are calculated at checkout.</p>
-              <Link href="/checkout" onClick={() => cart.closeDrawer()} className="mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+              <Link href="/checkout" onClick={() => cart.closeDrawer()} className="rounded mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
                 Checkout
               </Link>
               <Link href="/cart" onClick={() => cart.closeDrawer()} className="mt-3 block text-center text-sm underline underline-offset-4">

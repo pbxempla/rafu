@@ -100,7 +100,7 @@ export function BannerSlider() {
         touchX.current = null;
       }}
     >
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden rounded-md">
         <div
           className="flex"
           style={{
@@ -135,7 +135,7 @@ export function BannerSlider() {
                   href={s.href}
                   tabIndex={i === pos ? 0 : -1}
                   style={d(650)}
-                  className={`${rise(i === active)} mt-5 bg-white px-8 py-3 text-sm uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white md:px-10 md:py-3.5 md:text-base`}
+                  className={`${rise(i === active)} rounded mt-5 bg-white px-8 py-3 text-sm uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white md:px-10 md:py-3.5 md:text-base`}
                 >
                   {s.cta}
                 </Link>

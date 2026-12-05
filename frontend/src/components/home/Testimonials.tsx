@@ -50,7 +50,7 @@ export function Testimonials() {
           {testimonials.map((t) => {
             const product = getProduct(t.productSlug);
             return (
-              <li key={t.id} className="w-[88%] shrink-0 snap-start border border-neutral-200 md:w-[calc(50%-12px)]">
+              <li key={t.id} className="rounded-md w-[88%] shrink-0 snap-start border border-neutral-200 md:w-[calc(50%-12px)]">
                 <figure className="grid h-full grid-cols-[104px_1fr] items-center gap-5 p-5 sm:grid-cols-[150px_1fr] sm:gap-8 sm:p-8">
                   {product && (
                     <div>
@@ -83,7 +83,7 @@ export function Testimonials() {
             aria-label={b.label}
             disabled={b.disabled}
             onClick={() => move(b.dir)}
-            className={`absolute top-1/2 ${b.side} z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-neutral-300 bg-white transition-opacity hover:border-black disabled:opacity-0 md:flex`}
+            className={`absolute top-1/2 ${b.side} z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded border border-neutral-300 bg-white transition-opacity hover:border-black disabled:opacity-0 md:flex`}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-[1.5]" aria-hidden>
               <path d={b.path} />

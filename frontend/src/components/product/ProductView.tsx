@@ -6,6 +6,7 @@ import { useState } from "react";
 import { cart } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/products";
+import { WishlistTextButton } from "@/components/wishlist/WishlistButton";
 import { ProductArt } from "./ProductArt";
 
 const VIEWS = [0, 1, 2, 3];
@@ -76,17 +77,17 @@ export function ProductView({
                 onClick={() => setView(v)}
                 aria-label={`View ${v + 1}`}
                 aria-current={view === v}
-                className={`block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
+                className={`rounded block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
               >
                 <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
               </button>
             </li>
           ))}
         </ul>
-        <div className="group relative flex-1 overflow-hidden">
+        <div className="rounded group relative flex-1 overflow-hidden">
           <ProductArt product={product} hex={colour.hex} view={view} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
           {product.readyToShip && (
-            <span className="absolute left-3 top-3 bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.15em]">Ready to ship</span>
+            <span className="rounded-sm absolute left-3 top-3 bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.15em]">Ready to ship</span>
           )}
         </div>
       </div>
@@ -149,7 +150,7 @@ export function ProductView({
                   setError(false);
                 }}
                 aria-pressed={size === s.label}
-                className={`relative min-w-12 border px-4 py-2.5 text-sm transition ${
+                className={`rounded relative min-w-12 border px-4 py-2.5 text-sm transition ${
                   size === s.label ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
                 } disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300 disabled:hover:border-neutral-200 ${
                   !s.inStock ? "line-through" : ""
@@ -168,7 +169,7 @@ export function ProductView({
 
         <div className="mt-6 flex items-center gap-5">
           <span className="text-xs uppercase tracking-[0.2em]">Qty</span>
-          <div className="flex items-center border border-neutral-300">
+          <div className="rounded overflow-hidden flex items-center border border-neutral-300">
             <button type="button" aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))} className="h-11 w-11 text-lg hover:bg-neutral-100">
               −
             </button>
@@ -182,12 +183,16 @@ export function ProductView({
         </div>
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
-          <button type="button" onClick={addToBag} className="border border-black px-6 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
+          <button type="button" onClick={addToBag} className="rounded border border-black px-6 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
             Add to bag
           </button>
-          <button type="button" onClick={buyNow} className="bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <button type="button" onClick={buyNow} className="rounded bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
             Buy now
           </button>
+        </div>
+
+        <div className="mt-5">
+          <WishlistTextButton productId={product.id} name={product.name} />
         </div>
 
         {!page && (

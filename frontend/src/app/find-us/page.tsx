@@ -23,7 +23,7 @@ export default function FindUsPage() {
       <ul className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
         {stores.map((s) => (
           <Reveal as="li" key={s.id} className="contents">
-            <article className="border border-neutral-200 p-8 md:p-10">
+            <article className="rounded-md border border-neutral-200 p-8 md:p-10">
               <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">{s.city}</p>
               <h2 className="mt-2 font-serif text-2xl">{s.name}</h2>
               <address className="mt-6 space-y-1 text-sm not-italic leading-relaxed text-neutral-700">
@@ -49,7 +49,7 @@ export default function FindUsPage() {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-8 inline-block bg-black px-8 py-4 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]"
+                className="rounded mt-8 inline-block bg-black px-8 py-4 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]"
               >
                 Get directions
               </a>
@@ -57,7 +57,7 @@ export default function FindUsPage() {
             <div
               role="img"
               aria-label="Map placeholder"
-              className="flex min-h-72 items-center justify-center border border-neutral-200 bg-neutral-100 text-xs uppercase tracking-[0.25em] text-neutral-400"
+              className="rounded-md flex min-h-72 items-center justify-center border border-neutral-200 bg-neutral-100 text-xs uppercase tracking-[0.25em] text-neutral-400"
             >
               Map
             </div>
@@ -65,7 +65,7 @@ export default function FindUsPage() {
         ))}
       </ul>
 
-      <Reveal className="mt-14 grid gap-px bg-neutral-200 md:grid-cols-3">
+      <Reveal className="rounded-md overflow-hidden mt-14 grid gap-px bg-neutral-200 md:grid-cols-3">
         {[
           { t: "Video call appointment", d: "Browse the collection live with one of our stylists.", href: `https://wa.me/`, cta: "Book on WhatsApp" },
           { t: "Custom fitting", d: "Have a piece made to your measurements.", href: "/customisation", cta: "Learn more" },

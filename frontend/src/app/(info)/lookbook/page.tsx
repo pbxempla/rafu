@@ -16,7 +16,7 @@ export default function Page() {
         {picks.map((p, i) => (
           <Reveal as="li" key={p.id} delay={(i % 3) * 90} className={i % 4 === 0 ? "lg:row-span-2" : ""}>
             <Link href={`/product/${p.slug}`} className="group block">
-              <div className="overflow-hidden">
+              <div className="overflow-hidden rounded">
                 <ProductArt
                   product={p}
                   hex={p.colours[0].hex}

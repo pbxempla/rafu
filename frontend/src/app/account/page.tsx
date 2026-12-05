@@ -11,10 +11,10 @@ export default function AccountPage() {
         For now you can shop and check out as a guest. If you need help with an order, get in touch and we will look into it.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/collections/all" className="bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+        <Link href="/collections/all" className="rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
           Continue shopping
         </Link>
-        <Link href="/contact" className="border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
+        <Link href="/contact" className="rounded border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
           Contact us
         </Link>
       </div>

@@ -95,3 +95,6 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
 
 /* Images: 1px pure-black inset outline (better-ui) */
 .content-image { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+
+@keyframes heart-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[heart-pop"] { animation: none !important; } }
