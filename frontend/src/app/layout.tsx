@@ -4,6 +4,7 @@ import "./globals.css";
 import { TopBar } from "@/components/layout/TopBar";
 import { ReadyToShipProvider } from "@/components/ReadyToShipContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
 const geistSans = Geist({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TopBar />
           <Header />
           {children}
+          <Footer />
         </ReadyToShipProvider></body>
     </html>
   );
