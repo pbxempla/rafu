@@ -1,4 +1,4 @@
-# Rafu — headless commerce
+# Rafu Calcutta — headless commerce
 
 - `backend/` — WordPress + WooCommerce (Docker), exposed via REST API. Custom plugin: `rafu-headless`.
 - `frontend/` — Next.js (App Router, TypeScript, Tailwind).
