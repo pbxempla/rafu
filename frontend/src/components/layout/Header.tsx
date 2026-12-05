@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const primaryNav = ["Women", "Men", "Bridal", "Gifting"];
+const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
 const categoryNav = [
   { label: "Ready to ship", highlight: true },
-  { label: "Sarees" },
-  { label: "Lehengas" },
+  { label: "Jamdani sarees" },
+  { label: "Gamcha dresses" },
+  { label: "Co-ord sets" },
   { label: "Kurta sets" },
-  { label: "Indo western" },
-  { label: "Jewellery" },
+  { label: "Dupattas & stoles" },
   { label: "Bestsellers" },
   { label: "New" },
   { label: "Sale" },
@@ -22,7 +22,7 @@ export function Header() {
       <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6">
         <nav aria-label="Primary" className="flex items-center gap-7 text-sm uppercase tracking-wide">
           {primaryNav.map((l) => (
-            <Link key={l} href={`/${l.toLowerCase()}`} className="hover:opacity-60">
+            <Link key={l} href={`/${l.toLowerCase().replace(/\s+/g, "-")}`} className="hover:opacity-60">
               {l}
             </Link>
           ))}
@@ -78,7 +78,7 @@ export function Header() {
                 href={`/collections/${c.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={
                   c.highlight
-                    ? "bg-red-600 px-2 py-1 text-white"
+                    ? "bg-[#762826] px-2 py-1 text-white"
                     : "hover:opacity-60"
                 }
               >
