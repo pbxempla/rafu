@@ -8,114 +8,82 @@ const INTERVAL = 5000;
 
 const motif = (fg: string) =>
   `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='${fg}' stroke-width='1.2'><path d='M28 6 50 28 28 50 6 28Z'/><path d='M28 16 40 28 28 40 16 28Z'/><circle cx='28' cy='28' r='3' fill='${fg}'/></svg>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='${fg}' stroke-opacity='.55' stroke-width='1.2'><path d='M28 6 50 28 28 50 6 28Z'/><path d='M28 16 40 28 28 40 16 28Z'/><circle cx='28' cy='28' r='3' fill='${fg}' fill-opacity='.55'/></svg>`,
   )}")`;
 
 type Slide = {
-  alt: string;
+  title: string;
+  subtitle: string;
+  cta: string;
   href: string;
-  /** Real banner artwork (put files in /public/banners). Falls back to a placeholder when omitted. */
+  /** Background photo (add files to /public/banners). Placeholder pattern is used until then. */
   image?: string;
-  placeholder: { title: string; sub: string; bg: string; ink: string; art: CSSProperties };
+  placeholder: CSSProperties;
 };
 
 const slides: Slide[] = [
   {
-    alt: "The Jamdani Edit",
+    title: "The Jamdani Edit",
+    subtitle: "Handwoven in Calcutta",
+    cta: "Shop now",
     href: "/jamdani",
-    placeholder: {
-      title: "The Jamdani Edit",
-      sub: "Handwoven in Calcutta",
-      bg: "#171c33",
-      ink: "#f5efe3",
-      art: { backgroundColor: "#232b4d", backgroundImage: motif("#d6b36a"), backgroundSize: "56px 56px" },
-    },
+    placeholder: { backgroundColor: "#1d2444", backgroundImage: motif("#d6b36a"), backgroundSize: "56px 56px" },
   },
   {
-    alt: "Gamcha Wear",
+    title: "Gamcha Wear",
+    subtitle: "The everyday check, elevated",
+    cta: "Shop now",
     href: "/gamcha-wear",
     placeholder: {
-      title: "Gamcha Wear",
-      sub: "The everyday check, elevated",
-      bg: "#f4ece0",
-      ink: "#2a1715",
-      art: {
-        backgroundColor: "#f7f1e8",
-        backgroundImage:
-          "repeating-linear-gradient(90deg, rgba(118,40,38,.85) 0 6px, transparent 6px 40px), repeating-linear-gradient(0deg, rgba(118,40,38,.85) 0 6px, transparent 6px 40px)",
-      },
+      backgroundColor: "#5a1d1b",
+      backgroundImage:
+        "repeating-linear-gradient(90deg, rgba(246,234,215,.28) 0 5px, transparent 5px 44px), repeating-linear-gradient(0deg, rgba(246,234,215,.28) 0 5px, transparent 5px 44px)",
     },
   },
   {
-    alt: "Ready to ship",
+    title: "Ready to Ship",
+    subtitle: "Dispatched within 24 hours",
+    cta: "Shop now",
     href: "/collections/ready-to-ship",
-    placeholder: {
-      title: "Ready to Ship",
-      sub: "Dispatched within 24 hours",
-      bg: "#762826",
-      ink: "#f6ead7",
-      art: { backgroundColor: "#8a3532", backgroundImage: motif("#f1d9b5"), backgroundSize: "56px 56px" },
-    },
+    placeholder: { backgroundColor: "#1f3a33", backgroundImage: motif("#e8d3a3"), backgroundSize: "56px 56px" },
   },
 ];
 
-function SlideArt({ slide, priority }: { slide: Slide; priority: boolean }) {
-  if (slide.image) {
-    return <Image src={slide.image} alt={slide.alt} fill priority={priority} sizes="100vw" className="object-cover" />;
-  }
-  const p = slide.placeholder;
-  return (
-    <div className="flex h-full w-full" style={{ backgroundColor: p.bg, color: p.ink }} role="img" aria-label={slide.alt}>
-      <div className="flex flex-1 flex-col justify-center px-10 md:px-24">
-        <p className="font-serif text-3xl leading-tight md:text-6xl">{p.title}</p>
-        <p className="mt-3 text-xs uppercase tracking-[0.3em] opacity-80 md:text-sm">{p.sub}</p>
-      </div>
-      <div className="w-[38%] md:w-[34%]" style={p.art} />
-    </div>
-  );
-}
-
 export function BannerSlider() {
   const n = slides.length;
-  // Track = slides + a clone of the first, so the loop never rewinds across the whole strip.
+  // Track = slides + a clone of the first, so looping never rewinds across the whole strip.
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
 
-  const next = useCallback(() => {
+  const goTo = useCallback((i: number) => {
     setAnimate(true);
-    setPos((p) => Math.min(p + 1, n));
-  }, [n]);
+    setPos(i);
+  }, []);
+  const next = useCallback(() => goTo(Math.min(pos + 1, n)), [goTo, pos, n]);
   const prev = useCallback(() => {
     if (pos === 0) {
       setAnimate(false);
       setPos(n);
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          setAnimate(true);
-          setPos(n - 1);
-        }),
-      );
-    } else {
-      setAnimate(true);
-      setPos(pos - 1);
-    }
-  }, [pos, n]);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(n - 1)));
+    } else goTo(pos - 1);
+  }, [pos, n, goTo]);
 
   useEffect(() => {
     if (paused) return;
     const t = setTimeout(next, INTERVAL);
     return () => clearTimeout(t);
-  }, [pos, paused, next]);
+  }, [paused, next]);
 
+  const active = pos % n;
   const track = [...slides, slides[0]];
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label="Featured collections"
-      className="group relative w-full overflow-hidden"
+      className="px-3 md:px-[3vw]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -126,48 +94,79 @@ export function BannerSlider() {
         touchX.current = null;
       }}
     >
-      <div
-        className="flex"
-        style={{
-          transform: `translateX(-${pos * 100}%)`,
-          transition: animate ? "transform 700ms cubic-bezier(.65,0,.35,1)" : "none",
-        }}
-        onTransitionEnd={() => {
-          if (pos === n) {
-            setAnimate(false);
-            setPos(0);
-          }
-        }}
-      >
-        {track.map((s, i) => (
-          <Link
-            key={i}
-            href={s.href}
-            aria-hidden={i === n}
-            tabIndex={i === pos % n ? 0 : -1}
-            className="relative block aspect-[16/9] w-full shrink-0 md:aspect-[1440/560]"
-          >
-            <SlideArt slide={s} priority={i === 0} />
-          </Link>
-        ))}
-      </div>
-
-      {[
-        { side: "left-3 md:left-6", label: "Previous slide", path: "M15 4 7 12l8 8", fn: prev },
-        { side: "right-3 md:right-6", label: "Next slide", path: "m9 4 8 8-8 8", fn: next },
-      ].map((b) => (
-        <button
-          key={b.label}
-          type="button"
-          aria-label={b.label}
-          onClick={b.fn}
-          className={`absolute top-1/2 ${b.side} z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-black shadow transition hover:bg-white md:opacity-0 md:group-hover:opacity-100`}
+      <div className="relative overflow-hidden">
+        <div
+          className="flex"
+          style={{
+            transform: `translateX(-${pos * 100}%)`,
+            transition: animate ? "transform 700ms cubic-bezier(.65,0,.35,1)" : "none",
+          }}
+          onTransitionEnd={() => {
+            if (pos === n) {
+              setAnimate(false);
+              setPos(0);
+            }
+          }}
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current stroke-[1.5]" aria-hidden>
-            <path d={b.path} />
-          </svg>
-        </button>
-      ))}
+          {track.map((s, i) => (
+            <div
+              key={i}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${(i % n) + 1} of ${n}`}
+              aria-hidden={i === n}
+              className="relative aspect-[4/5] w-full shrink-0 sm:aspect-[16/10] md:aspect-[1440/560]"
+              style={s.image ? undefined : s.placeholder}
+            >
+              {s.image && (
+                <Image src={s.image} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-[12%] flex flex-col items-center px-6 text-center text-white">
+                <h2 className="font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl">{s.title}</h2>
+                <p className="mt-3 text-sm tracking-wide md:text-lg">{s.subtitle}</p>
+                <Link
+                  href={s.href}
+                  tabIndex={i === pos ? 0 : -1}
+                  className="mt-5 bg-white px-8 py-3 text-sm uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white md:px-10 md:py-3.5 md:text-base"
+                >
+                  {s.cta}
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {[
+          { side: "left-0", label: "Previous slide", path: "M15 4 7 12l8 8", fn: prev },
+          { side: "right-0", label: "Next slide", path: "m9 4 8 8-8 8", fn: next },
+        ].map((b) => (
+          <button
+            key={b.label}
+            type="button"
+            aria-label={b.label}
+            onClick={b.fn}
+            className={`absolute top-1/2 ${b.side} z-10 flex h-11 w-9 -translate-y-1/2 items-center justify-center bg-white text-black md:h-[50px] md:w-[52px]`}
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[1.2]" aria-hidden>
+              <path d={b.path} />
+            </svg>
+          </button>
+        ))}
+
+        <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2.5">
+          {slides.map((s, i) => (
+            <button
+              key={s.title}
+              type="button"
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === active}
+              onClick={() => goTo(i)}
+              className={`h-2 w-2 rounded-full transition-colors ${i === active ? "bg-white" : "bg-white/50"}`}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
