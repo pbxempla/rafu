@@ -1,10 +1,10 @@
-import { HeroSlider } from "@/components/home/HeroSlider";
+import { BannerSlider } from "@/components/home/BannerSlider";
 import { ProductGrid } from "@/components/home/ProductGrid";
 
 export default function Home() {
   return (
     <main>
-      <HeroSlider />
+      <BannerSlider />
       <ProductGrid />
     </main>
   );
