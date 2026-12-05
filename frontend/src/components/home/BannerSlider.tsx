@@ -49,6 +49,12 @@ const slides: Slide[] = [
   },
 ];
 
+const rise = (on: boolean) =>
+  `transition-all ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+    on ? "translate-y-0 opacity-100 duration-[1000ms]" : "translate-y-5 opacity-0 duration-300"
+  }`;
+const d = (ms: number): CSSProperties => ({ transitionDelay: `${ms}ms` });
+
 export function BannerSlider() {
   const n = slides.length;
   // Track = slides + a clone of the first, so looping never rewinds across the whole strip.
@@ -123,12 +129,13 @@ export function BannerSlider() {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-[12%] flex flex-col items-center px-6 text-center text-white">
-                <h2 className="font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl">{s.title}</h2>
-                <p className="mt-3 text-sm tracking-wide md:text-lg">{s.subtitle}</p>
+                <h2 className={`${rise(i === active)} font-serif text-3xl uppercase tracking-[0.2em] md:text-5xl`} style={d(250)}>{s.title}</h2>
+                <p className={`${rise(i === active)} mt-3 text-sm tracking-wide md:text-lg`} style={d(450)}>{s.subtitle}</p>
                 <Link
                   href={s.href}
                   tabIndex={i === pos ? 0 : -1}
-                  className="mt-5 bg-white px-8 py-3 text-sm uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white md:px-10 md:py-3.5 md:text-base"
+                  style={d(650)}
+                  className={`${rise(i === active)} mt-5 bg-white px-8 py-3 text-sm uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white md:px-10 md:py-3.5 md:text-base`}
                 >
                   {s.cta}
                 </Link>

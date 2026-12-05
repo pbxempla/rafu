@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HideOnScroll } from "./HideOnScroll";
 import { ReadyToShipToggle } from "./ReadyToShipToggle";
 
 const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
@@ -18,7 +19,7 @@ const icon = "h-6 w-6 stroke-current fill-none stroke-[1.5]";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white">
+    <HideOnScroll className="sticky top-0 z-40 border-b border-neutral-200 bg-white">
       <div className="site-container grid h-20 grid-cols-[1fr_auto_1fr] items-center">
         <nav aria-label="Primary" className="flex items-center gap-7 text-sm uppercase tracking-wide">
           {primaryNav.map((l) => (
@@ -87,6 +88,6 @@ export function Header() {
           ))}
         </ul>
       </nav>
-    </header>
+    </HideOnScroll>
   );
 }
