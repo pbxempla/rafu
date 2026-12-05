@@ -1,21 +1,182 @@
-// Placeholder catalogue. Replaced by WooCommerce products later
-// (ready-to-ship will map to a product tag or in-stock-with-no-lead-time flag).
-export type MockProduct = {
+// Placeholder catalogue. Swap for WooCommerce (products + variations) later; keep this shape.
+export type Colour = { name: string; hex: string };
+export type Size = { label: string; inStock: boolean };
+
+export type Product = {
   id: number;
+  slug: string;
   name: string;
   category: string;
+  categorySlug: string;
   price: number;
+  compareAt?: number;
   readyToShip: boolean;
-  tone: string;
+  art: "jamdani" | "gamcha";
+  colours: Colour[];
+  sizes: Size[];
+  /** Real photos per colour name (put files in /public/products). Placeholder art is used when absent. */
+  images?: Record<string, string[]>;
+  description: string;
+  details: string[];
+  care: string[];
 };
 
-export const mockProducts: MockProduct[] = [
-  { id: 1, name: "Jamdani Saree — Indigo", category: "Jamdani sarees", price: 14500, readyToShip: true, tone: "bg-indigo-200" },
-  { id: 2, name: "Jamdani Saree — Ivory", category: "Jamdani sarees", price: 16800, readyToShip: false, tone: "bg-amber-100" },
-  { id: 3, name: "Gamcha Wrap Dress", category: "Gamcha dresses", price: 6200, readyToShip: true, tone: "bg-red-200" },
-  { id: 4, name: "Gamcha Co-ord Set", category: "Co-ord sets", price: 7400, readyToShip: false, tone: "bg-rose-100" },
-  { id: 5, name: "Gamcha Kurta Set", category: "Kurta sets", price: 5800, readyToShip: true, tone: "bg-stone-300" },
-  { id: 6, name: "Jamdani Stole", category: "Dupattas & stoles", price: 3200, readyToShip: false, tone: "bg-teal-100" },
-  { id: 7, name: "Jamdani Dupatta", category: "Dupattas & stoles", price: 4100, readyToShip: true, tone: "bg-orange-200" },
-  { id: 8, name: "Gamcha Shirt Dress", category: "Gamcha dresses", price: 6900, readyToShip: false, tone: "bg-sky-100" },
+const apparel = (out: string[] = []): Size[] =>
+  ["XS", "S", "M", "L", "XL", "XXL"].map((label) => ({ label, inStock: !out.includes(label) }));
+const oneSize: Size[] = [{ label: "Free size", inStock: true }];
+
+const care = ["Dry clean recommended", "Wash separately in cold water if needed", "Iron on low heat on the reverse"];
+
+export const products: Product[] = [
+  {
+    id: 1,
+    slug: "jamdani-saree-indigo",
+    name: "Jamdani Saree — Indigo",
+    category: "Jamdani sarees",
+    categorySlug: "jamdani-sarees",
+    price: 14500,
+    readyToShip: true,
+    art: "jamdani",
+    colours: [
+      { name: "Indigo", hex: "#232b4d" },
+      { name: "Ivory", hex: "#efe6d3" },
+      { name: "Maroon", hex: "#762826" },
+    ],
+    sizes: oneSize,
+    description:
+      "A fine muslin jamdani saree with hand-loomed motifs, woven thread by thread. Light, breathable and made to be worn for years.",
+    details: ["Handwoven jamdani muslin", "6.3 m saree, blouse piece included", "Made in Bengal"],
+    care,
+  },
+  {
+    id: 2,
+    slug: "jamdani-saree-ivory",
+    name: "Jamdani Saree — Ivory",
+    category: "Jamdani sarees",
+    categorySlug: "jamdani-sarees",
+    price: 16800,
+    compareAt: 18500,
+    readyToShip: false,
+    art: "jamdani",
+    colours: [
+      { name: "Ivory", hex: "#efe6d3" },
+      { name: "Sage", hex: "#6f8470" },
+    ],
+    sizes: oneSize,
+    description: "An airy ivory jamdani with a finely woven floral border. Made to order; allow extra time for the loom.",
+    details: ["Handwoven jamdani muslin", "6.3 m saree, blouse piece included", "Made to order"],
+    care,
+  },
+  {
+    id: 3,
+    slug: "gamcha-wrap-dress",
+    name: "Gamcha Wrap Dress",
+    category: "Gamcha dresses",
+    categorySlug: "gamcha-dresses",
+    price: 6200,
+    readyToShip: true,
+    art: "gamcha",
+    colours: [
+      { name: "Red check", hex: "#a3302b" },
+      { name: "Indigo check", hex: "#2c3563" },
+    ],
+    sizes: apparel(["XS", "XXL"]),
+    description: "Calcutta's everyday gamcha check, cut as a flattering wrap dress in soft handloom cotton.",
+    details: ["Handloom cotton gamcha", "Wrap silhouette with tie waist", "Midi length"],
+    care: ["Machine wash cold, gentle cycle", "Wash dark colours separately", "Line dry in shade"],
+  },
+  {
+    id: 4,
+    slug: "gamcha-co-ord-set",
+    name: "Gamcha Co-ord Set",
+    category: "Co-ord sets",
+    categorySlug: "co-ord-sets",
+    price: 7400,
+    readyToShip: false,
+    art: "gamcha",
+    colours: [
+      { name: "Rose check", hex: "#c46a6a" },
+      { name: "Teal check", hex: "#2f6b66" },
+    ],
+    sizes: apparel(["XL"]),
+    description: "A relaxed shirt and trouser set in gamcha cotton. Dress it up or down.",
+    details: ["Handloom cotton gamcha", "Two-piece: shirt and trousers", "Relaxed fit"],
+    care: ["Machine wash cold, gentle cycle", "Line dry in shade"],
+  },
+  {
+    id: 5,
+    slug: "gamcha-kurta-set",
+    name: "Gamcha Kurta Set",
+    category: "Kurta sets",
+    categorySlug: "kurta-sets",
+    price: 5800,
+    readyToShip: true,
+    art: "gamcha",
+    colours: [
+      { name: "Maroon check", hex: "#762826" },
+      { name: "Charcoal check", hex: "#3d3b3b" },
+    ],
+    sizes: apparel(),
+    description: "A straight kurta with matching pants in a classic gamcha weave.",
+    details: ["Handloom cotton gamcha", "Kurta, pants", "Side pockets"],
+    care: ["Machine wash cold, gentle cycle", "Line dry in shade"],
+  },
+  {
+    id: 6,
+    slug: "jamdani-stole",
+    name: "Jamdani Stole",
+    category: "Dupattas & stoles",
+    categorySlug: "dupattas-stoles",
+    price: 3200,
+    readyToShip: false,
+    art: "jamdani",
+    colours: [
+      { name: "Teal", hex: "#2f6b66" },
+      { name: "Blush", hex: "#e3b8b0" },
+    ],
+    sizes: oneSize,
+    description: "A featherlight jamdani stole woven with a subtle all-over motif.",
+    details: ["Handwoven jamdani cotton", "2.2 m × 0.7 m"],
+    care,
+  },
+  {
+    id: 7,
+    slug: "jamdani-dupatta",
+    name: "Jamdani Dupatta",
+    category: "Dupattas & stoles",
+    categorySlug: "dupattas-stoles",
+    price: 4100,
+    readyToShip: true,
+    art: "jamdani",
+    colours: [
+      { name: "Saffron", hex: "#d98a2b" },
+      { name: "Indigo", hex: "#232b4d" },
+    ],
+    sizes: oneSize,
+    description: "A handwoven jamdani dupatta that lifts a plain outfit instantly.",
+    details: ["Handwoven jamdani cotton", "2.4 m × 0.9 m"],
+    care,
+  },
+  {
+    id: 8,
+    slug: "gamcha-shirt-dress",
+    name: "Gamcha Shirt Dress",
+    category: "Gamcha dresses",
+    categorySlug: "gamcha-dresses",
+    price: 6900,
+    readyToShip: false,
+    art: "gamcha",
+    colours: [
+      { name: "Sky check", hex: "#5f8fb4" },
+      { name: "Red check", hex: "#a3302b" },
+    ],
+    sizes: apparel(["S", "M"]),
+    description: "A breezy shirt dress with a tie belt, in soft gamcha cotton.",
+    details: ["Handloom cotton gamcha", "Belted shirt dress", "Knee length"],
+    care: ["Machine wash cold, gentle cycle", "Line dry in shade"],
+  },
 ];
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getRelated = (p: Product, n = 4) =>
+  [...products.filter((x) => x.id !== p.id && x.categorySlug === p.categorySlug), ...products.filter((x) => x.id !== p.id && x.categorySlug !== p.categorySlug)].slice(0, n);

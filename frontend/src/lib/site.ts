@@ -12,3 +12,6 @@ export const site = {
     whatsapp: "https://wa.me/",
   },
 };
+
+// Checkout rules (placeholders: confirm before launch).
+export const shipping = { freeAbove: 5000, flatFee: 250 };

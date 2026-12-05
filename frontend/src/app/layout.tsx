@@ -4,6 +4,7 @@ import "./globals.css";
 import { TopBar } from "@/components/layout/TopBar";
 import { ReadyToShipProvider } from "@/components/ReadyToShipContext";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           {children}
           <Footer />
+          <CartDrawer />
         </ReadyToShipProvider></body>
     </html>
   );

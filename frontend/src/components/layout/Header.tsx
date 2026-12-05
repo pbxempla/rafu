@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CartButton } from "@/components/cart/CartButton";
 import { HideOnScroll } from "./HideOnScroll";
 import { MobileMenu } from "./MobileMenu";
 import { ReadyToShipToggle } from "./ReadyToShipToggle";
@@ -73,12 +74,7 @@ export function Header() {
               <path d="M6.5 18.5c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5" />
             </svg>
           </Link>
-          <Link href="/cart" aria-label="Cart">
-            <svg viewBox="0 0 24 24" className={icon} aria-hidden>
-              <path d="M5 8h14l-1 12H6L5 8Z" />
-              <path d="M9 8a3 3 0 0 1 6 0" />
-            </svg>
-          </Link>
+          <CartButton />
         </div>
       </div>
 
