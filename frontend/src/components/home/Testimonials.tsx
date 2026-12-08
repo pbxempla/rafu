@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductArt } from "@/components/product/ProductArt";
 import { Reveal } from "@/components/Reveal";
-import { getProduct } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { testimonials } from "@/lib/testimonials";
 
 const AUTO_SLIDE_MS = 4500;
 
-export function Testimonials() {
+export function Testimonials({ products = [] }: { products?: Product[] }) {
   const scroller = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -90,7 +90,7 @@ export function Testimonials() {
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {testimonials.map((t) => {
-              const product = getProduct(t.productSlug);
+              const product = products.find((p) => p.slug === t.productSlug);
               return (
                 <li key={t.id} className="w-[88%] shrink-0 snap-start rounded-md border border-neutral-200 md:w-[calc(50%-12px)]">
                   <figure className="grid h-full grid-cols-[104px_1fr] items-center gap-5 p-5 sm:grid-cols-[150px_1fr] sm:gap-8 sm:p-8">

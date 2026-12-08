@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CollectionView } from "@/components/collection/CollectionView";
-import { collectionProducts, collections, getCollection } from "@/lib/collections";
+import { collections } from "@/lib/collections";
+import { fetchCollectionMeta, fetchCollectionProducts } from "@/lib/wc";
 
-// Known collections are prerendered; unknown slugs render on demand and 404.
 export const instant = false;
 
 export function generateStaticParams() {
@@ -13,15 +13,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const c = getCollection(slug);
+  const c = await fetchCollectionMeta(slug);
   return c ? { title: `${c.title} | Rafu Calcutta`, description: c.description } : {};
 }
 
 export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
   const { slug } = await params;
-  const collection = getCollection(slug);
+  const collection = await fetchCollectionMeta(slug);
   if (!collection) notFound();
-  const products = collectionProducts(collection);
+  const products = await fetchCollectionProducts(slug);
 
   return (
     <main className="site-container pb-6">

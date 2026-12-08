@@ -2,25 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/Reveal";
-import { products } from "@/lib/products";
+import { fetchProducts } from "@/lib/wc";
 
-// The query comes from the URL, so this page renders on demand.
 export const instant = false;
 export const metadata: Metadata = { title: "Search | Rafu Calcutta" };
-
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
 
 export default async function SearchPage({ searchParams }: PageProps<"/search">) {
   const sp = await searchParams;
   const raw = sp.q;
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? "";
-  const terms = norm(q).split(/\s+/).filter(Boolean);
-  const results = terms.length
-    ? products.filter((p) => {
-        const hay = norm([p.name, p.category, p.description, p.art, ...p.colours.map((c) => c.name)].join(" "));
-        return terms.every((t) => hay.includes(t));
-      })
-    : [];
+  const results = q ? await fetchProducts({ search: q, per_page: 48 }) : [];
 
   return (
     <main className="site-container pb-6">

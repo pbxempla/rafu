@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CartLine } from "@/components/cart/CartLine";
-import { useCart } from "@/lib/cart";
+import { cart, useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import { STATES } from "@/lib/india";
-import { products } from "@/lib/products";
 import { paymentMethods } from "@/lib/site";
 import { totals } from "@/lib/totals";
 
@@ -54,10 +53,12 @@ export default function CheckoutPage() {
   const [payment, setPayment] = useState(paymentMethods[0].id);
   const [terms, setTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
-  const [notice, setNotice] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [orderDone, setOrderDone] = useState<{ orderNumber: string; status: string } | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const madeToOrder = items.some((i) => !products.find((p) => p.id === i.productId)?.readyToShip);
+  const madeToOrder = items.some((i) => i.readyToShip === false);
 
   const set = (k: string, v: string) => setValues((s) => ({ ...s, [k]: v }));
   const check = (k: string) => setErrors((e) => ({ ...e, [k]: RULES[k]?.(values[k] ?? "") ?? "" }));
@@ -72,7 +73,7 @@ export default function CheckoutPage() {
     className: input(!!errors[k]),
   });
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
     const next: Values = {};
     ORDER.forEach((k) => {
@@ -84,12 +85,83 @@ export default function CheckoutPage() {
     const first = ORDER.find((k) => next[k]);
     if (first) {
       formRef.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
-      setNotice(false);
+      setSubmitError(null);
       return;
     }
     if (!terms) return;
-    setNotice(true);
+
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await fetch("/api/wc/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          billing: {
+            first_name: values.first,
+            last_name: values.last,
+            email: values.email,
+            phone: values.phone,
+            address_1: values.address,
+            address_2: values.apartment ?? "",
+            city: values.city,
+            state: values.state,
+            postcode: values.pin,
+            country: "IN",
+          },
+          paymentMethod: payment,
+          items: items.map((i) => ({
+            productId: i.productId,
+            qty: i.qty,
+            size: i.size,
+            colour: i.colour,
+          })),
+        }),
+      });
+      const data = (await res.json()) as {
+        orderNumber?: string;
+        status?: string;
+        redirectUrl?: string | null;
+        error?: string;
+      };
+      if (!res.ok) {
+        throw new Error(data.error || "Could not place order. Please try again.");
+      }
+      cart.clear();
+      if (data.redirectUrl) {
+        window.location.href = data.redirectUrl;
+        return;
+      }
+      setOrderDone({
+        orderNumber: data.orderNumber || "Confirmed",
+        status: data.status || "processing",
+      });
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Could not place order.");
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  if (orderDone) {
+    return (
+      <main className="site-container flex flex-col items-center py-24 text-center">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#C2080C]">Order confirmed</p>
+        <h1 className="mt-3 font-serif text-3xl md:text-4xl">Thank you for your order</h1>
+        <p className="mt-4 max-w-md text-neutral-600">
+          Order <span className="font-medium text-black">#{orderDone.orderNumber}</span> has been placed ({orderDone.status}).
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/account" className="rounded bg-black px-8 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#C2080C]">
+            View orders
+          </Link>
+          <Link href="/collections/all" className="rounded border border-black px-8 py-4 text-sm uppercase tracking-[0.2em] hover:bg-black hover:text-white">
+            Continue shopping
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   if (items.length === 0) {
     return (
@@ -248,12 +320,16 @@ export default function CheckoutPage() {
           </div>
 
           <div>
-            <button type="submit" className="rounded w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
-              Place order · {formatINR(total)}
+            <button
+              type="submit"
+              disabled={submitting}
+              className="rounded w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C] disabled:opacity-60"
+            >
+              {submitting ? "Placing order..." : `Place order · ${formatINR(total)}`}
             </button>
-            {notice && (
-              <p role="status" className="mt-4 border border-[#C2080C]/30 bg-[#C2080C]/5 p-4 text-sm text-[#C2080C]">
-                Your details look good, but orders can&apos;t be placed yet: the store and payment gateway aren&apos;t connected. Your bag is still saved.
+            {submitError && (
+              <p role="alert" className="mt-4 border border-[#C2080C]/30 bg-[#C2080C]/5 p-4 text-sm text-[#C2080C]">
+                {submitError}
               </p>
             )}
           </div>

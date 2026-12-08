@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +32,9 @@ export function ProductView({
 
   const discount = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
   const page = variant === "page";
+  const galleryImgs = product.images?.[colour.name] ?? product.images?.default ?? [];
+  const slideCount = galleryImgs.length > 0 ? galleryImgs.length : VIEWS.length;
+  const activeView = Math.min(view, Math.max(0, slideCount - 1));
 
   const line = () => {
     if (!size) {
@@ -47,6 +51,7 @@ export function ProductView({
       art: product.art,
       size,
       qty,
+      readyToShip: product.readyToShip,
     };
   };
 
@@ -70,22 +75,40 @@ export function ProductView({
       {/* gallery */}
       <div className={`flex gap-3 ${page ? "" : "md:gap-2"} max-md:flex-col-reverse`}>
         <ul className={`flex gap-2 md:flex-col ${page ? "" : "max-md:hidden"}`} aria-label="Product images">
-          {VIEWS.map((v) => (
+          {Array.from({ length: slideCount }, (_, v) => (
             <li key={v}>
               <button
                 type="button"
                 onClick={() => setView(v)}
                 aria-label={`View ${v + 1}`}
-                aria-current={view === v}
-                className={`rounded block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
+                aria-current={activeView === v}
+                className={`rounded block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${activeView === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
               >
-                <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
+                {galleryImgs[v] ? (
+                  <div className="relative aspect-[4/5] bg-neutral-100">
+                    <Image src={galleryImgs[v]} alt={`${product.name} view ${v + 1}`} fill sizes="64px" className="object-cover" />
+                  </div>
+                ) : (
+                  <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
+                )}
               </button>
             </li>
           ))}
         </ul>
-        <div className="rounded group relative flex-1 overflow-hidden">
-          <ProductArt product={product} hex={colour.hex} view={view} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
+        <div className="rounded group relative flex-1 overflow-hidden bg-neutral-100">
+          {galleryImgs[activeView] ? (
+            <div className={`relative ${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"}`}>
+              <Image
+                src={galleryImgs[activeView]}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+              />
+            </div>
+          ) : (
+            <ProductArt product={product} hex={colour.hex} view={activeView} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
+          )}
           {product.readyToShip && (
             <span className="rounded-sm absolute left-3 top-3 bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.15em]">Ready to ship</span>
           )}

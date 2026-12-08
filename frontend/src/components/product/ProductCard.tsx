@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { formatINR } from "@/lib/format";
@@ -12,16 +13,29 @@ export function ProductCard({ product }: { product: Product }) {
   const [quick, setQuick] = useState(false);
   const close = useCallback(() => setQuick(false), []);
   const href = `/product/${product.slug}`;
+  const imgSrc = product.images?.[product.colours[0]?.name]?.[0] ?? product.images?.default?.[0];
 
   return (
     <article className="group">
       <div className="rounded relative overflow-hidden">
         <Link href={href} aria-label={product.name} className="block">
-          <ProductArt
-            product={product}
-            hex={product.colours[0].hex}
-            className="aspect-[3/4] transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
-          />
+          {imgSrc ? (
+            <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+              <Image
+                src={imgSrc}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
+              />
+            </div>
+          ) : (
+            <ProductArt
+              product={product}
+              hex={product.colours[0]?.hex ?? "#762826"}
+              className="aspect-[3/4] transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
+            />
+          )}
         </Link>
         <WishlistButton productId={product.id} name={product.name} />
         {product.readyToShip && (
