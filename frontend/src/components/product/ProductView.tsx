@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -31,6 +32,9 @@ export function ProductView({
 
   const discount = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
   const page = variant === "page";
+  const galleryImgs = product.images?.[colour.name] ?? product.images?.default ?? [];
+  const slideCount = galleryImgs.length > 0 ? galleryImgs.length : VIEWS.length;
+  const activeView = Math.min(view, Math.max(0, slideCount - 1));
 
   const line = () => {
     if (!size) {
@@ -47,6 +51,7 @@ export function ProductView({
       art: product.art,
       size,
       qty,
+      readyToShip: product.readyToShip,
     };
   };
 
@@ -70,22 +75,40 @@ export function ProductView({
       {/* gallery */}
       <div className={`flex gap-3 ${page ? "" : "md:gap-2"} max-md:flex-col-reverse`}>
         <ul className={`flex gap-2 md:flex-col ${page ? "" : "max-md:hidden"}`} aria-label="Product images">
-          {VIEWS.map((v) => (
+          {Array.from({ length: slideCount }, (_, v) => (
             <li key={v}>
               <button
                 type="button"
                 onClick={() => setView(v)}
                 aria-label={`View ${v + 1}`}
-                aria-current={view === v}
-                className={`rounded block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${view === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
+                aria-current={activeView === v}
+                className={`rounded block w-16 overflow-hidden border border-transparent ring-offset-2 transition ${activeView === v ? "ring-1 ring-black" : "opacity-70 hover:opacity-100"}`}
               >
-                <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
+                {galleryImgs[v] ? (
+                  <div className="relative aspect-[4/5] bg-neutral-100">
+                    <Image src={galleryImgs[v]} alt={`${product.name} view ${v + 1}`} fill sizes="64px" className="object-cover" />
+                  </div>
+                ) : (
+                  <ProductArt product={product} hex={colour.hex} view={v} className="aspect-[4/5]" />
+                )}
               </button>
             </li>
           ))}
         </ul>
-        <div className="rounded group relative flex-1 overflow-hidden">
-          <ProductArt product={product} hex={colour.hex} view={view} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
+        <div className="rounded group relative flex-1 overflow-hidden bg-neutral-100">
+          {galleryImgs[activeView] ? (
+            <div className={`relative ${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"}`}>
+              <Image
+                src={galleryImgs[activeView]}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+              />
+            </div>
+          ) : (
+            <ProductArt product={product} hex={colour.hex} view={activeView} className={`${page ? "aspect-[4/5]" : "aspect-square md:aspect-[4/5]"} transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]`} />
+          )}
           {product.readyToShip && (
             <span className="rounded-sm absolute left-3 top-3 bg-white px-2.5 py-1 text-[10px] uppercase tracking-[0.15em]">Ready to ship</span>
           )}
@@ -102,7 +125,7 @@ export function ProductView({
           {product.compareAt && (
             <>
               <span className="text-neutral-400 line-through">{formatINR(product.compareAt)}</span>
-              <span className="text-sm text-[#762826]">{discount}% off</span>
+              <span className="text-sm text-[#C2080C]">{discount}% off</span>
             </>
           )}
         </p>
@@ -150,18 +173,16 @@ export function ProductView({
                   setError(false);
                 }}
                 aria-pressed={size === s.label}
-                className={`rounded relative min-w-12 border px-4 py-2.5 text-sm transition ${
-                  size === s.label ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
-                } disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300 disabled:hover:border-neutral-200 ${
-                  !s.inStock ? "line-through" : ""
-                }`}
+                className={`rounded relative min-w-12 border px-4 py-2.5 text-sm transition ${size === s.label ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                  } disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300 disabled:hover:border-neutral-200 ${!s.inStock ? "line-through" : ""
+                  }`}
               >
                 {s.label}
               </button>
             ))}
           </div>
           {error && (
-            <p role="alert" className="mt-3 text-sm text-[#762826]">
+            <p role="alert" className="mt-3 text-sm text-[#C2080C]">
               Please select a size.
             </p>
           )}
@@ -186,7 +207,7 @@ export function ProductView({
           <button type="button" onClick={addToBag} className="rounded border border-black px-6 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
             Add to bag
           </button>
-          <button type="button" onClick={buyNow} className="rounded bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <button type="button" onClick={buyNow} className="rounded bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
             Buy now
           </button>
         </div>

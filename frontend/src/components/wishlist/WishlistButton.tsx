@@ -4,7 +4,7 @@ import { useWishlist, wishlist } from "@/lib/wishlist";
 
 function Heart({ filled }: { filled: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={`h-5 w-5 stroke-current stroke-[1.5] ${filled ? "animate-[heart-pop_400ms_cubic-bezier(.22,1,.36,1)] fill-[#762826] text-[#762826]" : "fill-none"}`} aria-hidden>
+    <svg viewBox="0 0 24 24" className={`h-5 w-5 stroke-current stroke-[1.5] ${filled ? "animate-[heart-pop_400ms_cubic-bezier(.22,1,.36,1)] fill-[#C2080C] text-[#C2080C]" : "fill-none"}`} aria-hidden>
       <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.600a4.3 4.3 0 0 1 7.5 2.700c0 5.6-7.5 10.2-7.5 10.200Z" />
     </svg>
   );

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 
 export type CartItem = {
   key: string;
+  wcKey?: string;
   productId: number;
   slug: string;
   name: string;
@@ -13,6 +14,7 @@ export type CartItem = {
   art: "jamdani" | "gamcha";
   size: string;
   qty: number;
+  readyToShip?: boolean;
 };
 
 type State = { items: CartItem[]; open: boolean };
@@ -54,6 +56,22 @@ const subscribe = (cb: () => void) => {
 const getSnapshot = () => state;
 const getServerSnapshot = () => EMPTY;
 
+function syncWcCart(payload: Record<string, unknown>, onSynced?: (items: { key: string; id: number }[]) => void) {
+  if (typeof window === "undefined") return;
+  fetch("/api/wc/cart", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data?.items && onSynced) onSynced(data.items);
+    })
+    .catch(() => {
+      /* background sync */
+    });
+}
+
 export const cart = {
   add(item: Omit<CartItem, "key">) {
     const key = `${item.productId}|${item.size}|${item.colour}`;
@@ -62,18 +80,36 @@ export const cart = {
       ? state.items.map((i) => (i.key === key ? { ...i, qty: Math.min(i.qty + item.qty, 10) } : i))
       : [...state.items, { ...item, key }];
     set({ items, open: state.open });
+    syncWcCart({ action: "add", id: item.productId, quantity: item.qty }, (wcItems) => {
+      const match = wcItems.find((w) => w.id === item.productId);
+      if (match) {
+        set({
+          items: state.items.map((i) => (i.key === key ? { ...i, wcKey: match.key } : i)),
+          open: state.open,
+        });
+      }
+    });
   },
   setQty(key: string, qty: number) {
+    const target = state.items.find((i) => i.key === key);
     set({
       items: qty <= 0 ? state.items.filter((i) => i.key !== key) : state.items.map((i) => (i.key === key ? { ...i, qty: Math.min(qty, 10) } : i)),
       open: state.open,
     });
+    if (target?.wcKey) {
+      syncWcCart(qty <= 0 ? { action: "remove", key: target.wcKey } : { action: "update", key: target.wcKey, quantity: qty });
+    }
   },
   remove(key: string) {
+    const target = state.items.find((i) => i.key === key);
     set({ items: state.items.filter((i) => i.key !== key), open: state.open });
+    if (target?.wcKey) {
+      syncWcCart({ action: "remove", key: target.wcKey });
+    }
   },
   clear() {
     set({ items: [], open: state.open });
+    syncWcCart({ action: "clear" });
   },
   openDrawer() {
     set({ items: state.items, open: true });
