@@ -43,7 +43,7 @@ const baseProducts: Product[] = [
     colours: [
       { name: "Indigo", hex: "#232b4d" },
       { name: "Ivory", hex: "#efe6d3" },
-      { name: "Maroon", hex: "#762826" },
+      { name: "Maroon", hex: "#C2080C" },
     ],
     sizes: oneSize,
     description:
@@ -116,7 +116,7 @@ const baseProducts: Product[] = [
     readyToShip: true,
     art: "gamcha",
     colours: [
-      { name: "Maroon check", hex: "#762826" },
+      { name: "Maroon check", hex: "#C2080C" },
       { name: "Charcoal check", hex: "#3d3b3b" },
     ],
     sizes: apparel(),
@@ -188,7 +188,7 @@ const baseProducts: Product[] = [
     readyToShip: true,
     art: "jamdani",
     colours: [
-      { name: "Maroon", hex: "#762826" },
+      { name: "Maroon", hex: "#C2080C" },
       { name: "Forest", hex: "#1f3a33" },
     ],
     sizes: oneSize,

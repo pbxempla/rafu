@@ -38,7 +38,7 @@ export default function CartPage() {
         <h1 className="font-serif text-3xl md:text-4xl">Your bag is empty</h1>
         <p className="mt-3 max-w-sm text-neutral-500">When you add something, it will show up here.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/collections/all" className="rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
+          <Link href="/collections/all" className="rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#C2080C]">
             Shop all products
           </Link>
           <Link href="/collections/ready-to-ship" className="rounded border border-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-black hover:text-white">
@@ -118,7 +118,7 @@ export default function CartPage() {
             </div>
           </dl>
           <p className="mt-2 text-xs text-neutral-500">Inclusive of all taxes.</p>
-          <Link href="/checkout" className="rounded mt-6 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <Link href="/checkout" className="rounded mt-6 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
             Checkout
           </Link>
           <ul className="mt-6 space-y-2 border-t border-neutral-200 pt-5 text-xs text-neutral-500">

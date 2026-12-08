@@ -88,10 +88,10 @@ button, a, summary, label { -webkit-tap-highlight-color: transparent; }
 
 /* Keyboard focus */
 :where(a, button, summary, [role="switch"], [tabindex]):focus-visible {
-  outline: 2px solid #762826;
+  outline: 2px solid #C2080C;
   outline-offset: 3px;
 }
-:where(input, select, textarea):focus-visible { outline: 2px solid #762826; outline-offset: 1px; }
+:where(input, select, textarea):focus-visible { outline: 2px solid #C2080C; outline-offset: 1px; }
 
 /* Images: 1px pure-black inset outline (better-ui) */
 .content-image { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }

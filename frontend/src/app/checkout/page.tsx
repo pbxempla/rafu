@@ -96,7 +96,7 @@ export default function CheckoutPage() {
       <main className="site-container flex flex-col items-center py-24 text-center">
         <h1 className="font-serif text-3xl md:text-4xl">Your bag is empty</h1>
         <p className="mt-3 text-neutral-500">Add something to your bag to check out.</p>
-        <Link href="/collections/all" className="rounded mt-8 bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#762826]">
+        <Link href="/collections/all" className="rounded mt-8 bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white hover:bg-[#C2080C]">
           Shop all products
         </Link>
       </main>
@@ -248,11 +248,11 @@ export default function CheckoutPage() {
           </div>
 
           <div>
-            <button type="submit" className="rounded w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+            <button type="submit" className="rounded w-full bg-black py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
               Place order · {formatINR(total)}
             </button>
             {notice && (
-              <p role="status" className="mt-4 border border-[#762826]/30 bg-[#762826]/5 p-4 text-sm text-[#762826]">
+              <p role="status" className="mt-4 border border-[#C2080C]/30 bg-[#C2080C]/5 p-4 text-sm text-[#C2080C]">
                 Your details look good, but orders can&apos;t be placed yet: the store and payment gateway aren&apos;t connected. Your bag is still saved.
               </p>
             )}

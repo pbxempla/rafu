@@ -55,7 +55,7 @@ function FilterPanel({
         className="flex w-full items-center justify-between text-sm uppercase tracking-wide"
       >
         Ready to ship
-        <span className={`relative h-5 w-9 rounded-full transition-colors ${readyToShip ? "bg-[#762826]" : "bg-neutral-300"}`}>
+        <span className={`relative h-5 w-9 rounded-full transition-colors ${readyToShip ? "bg-[#C2080C]" : "bg-neutral-300"}`}>
           <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${readyToShip ? "left-[18px]" : "left-0.5"}`} />
         </span>
       </button>
@@ -179,7 +179,7 @@ export function CollectionView({ products }: { products: Product[] }) {
           </p>
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setDrawer(true)} className="rounded flex items-center gap-2 border border-neutral-300 px-4 py-2.5 text-sm md:hidden">
-              Filter{active > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#762826] text-[10px] text-white">{active}</span>}
+              Filter{active > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#C2080C] text-[10px] text-white">{active}</span>}
             </button>
             {sortSelect}
           </div>

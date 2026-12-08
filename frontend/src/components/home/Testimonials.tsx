@@ -70,7 +70,7 @@ export function Testimonials() {
         <h2 id="trusted-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
           Trusted by our customers
         </h2>
-        <span className="mx-auto mt-4 block h-px w-16 bg-[#762826]" />
+        <span className="mx-auto mt-4 block h-px w-16 bg-[#C2080C]" />
       </Reveal>
 
       <Reveal className="relative">
@@ -97,7 +97,7 @@ export function Testimonials() {
                     {product && (
                       <div>
                         <ProductArt product={product} hex={product.colours[0].hex} className="aspect-[3/4]" />
-                        <Link href={`/product/${product.slug}`} className="mt-3 block text-center text-[11px] uppercase tracking-[0.15em] text-[#762826] underline-offset-4 hover:underline">
+                        <Link href={`/product/${product.slug}`} className="mt-3 block text-center text-[11px] uppercase tracking-[0.15em] text-[#C2080C] underline-offset-4 hover:underline">
                           View product
                         </Link>
                       </div>
@@ -124,9 +124,8 @@ export function Testimonials() {
                 aria-label={`Go to review ${i + 1}`}
                 aria-current={activeIndex === i ? "true" : undefined}
                 onClick={() => goTo(i)}
-                className={`h-2 rounded-full transition-all ${
-                  activeIndex === i ? "w-5 bg-[#762826]" : "w-2 bg-neutral-300"
-                }`}
+                className={`h-2 rounded-full transition-all ${activeIndex === i ? "w-5 bg-[#C2080C]" : "w-2 bg-neutral-300"
+                  }`}
               />
             ))}
           </div>

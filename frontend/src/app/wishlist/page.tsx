@@ -28,7 +28,7 @@ export default function WishlistPage() {
         <div className="mx-auto flex max-w-md flex-col items-center py-10 text-center">
           <p className="font-serif text-2xl">Nothing saved yet</p>
           <p className="mt-3 text-neutral-600">Tap the heart on any piece to save it here for later.</p>
-          <Link href="/collections/all" className="mt-8 rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <Link href="/collections/all" className="mt-8 rounded bg-black px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
             Browse the collection
           </Link>
         </div>

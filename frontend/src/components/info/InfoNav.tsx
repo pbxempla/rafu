@@ -49,9 +49,8 @@ export function InfoNav() {
                 <Link
                   href={href}
                   aria-current={path === href ? "page" : undefined}
-                  className={`block border-l-2 py-1.5 pl-4 text-sm transition-colors ${
-                    path === href ? "border-[#762826] text-black" : "border-transparent text-neutral-600 hover:border-neutral-300 hover:text-black"
-                  }`}
+                  className={`block border-l-2 py-1.5 pl-4 text-sm transition-colors ${path === href ? "border-[#C2080C] text-black" : "border-transparent text-neutral-600 hover:border-neutral-300 hover:text-black"
+                    }`}
                 >
                   {label}
                 </Link>

@@ -16,7 +16,7 @@ export function ProductGrid() {
         <h2 id="latest-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
           {readyToShip ? "Ready to ship" : "Latest arrivals"}
         </h2>
-        <span className="mx-auto mt-4 block h-px w-16 bg-[#762826]" />
+        <span className="mx-auto mt-4 block h-px w-16 bg-[#C2080C]" />
       </Reveal>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
         {items.map((p, i) => (

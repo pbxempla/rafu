@@ -11,7 +11,7 @@ export function WishlistLink() {
         <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z" />
       </svg>
       {count > 0 && (
-        <span className="absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#762826] px-1 text-[10px] text-white">{count}</span>
+        <span className="absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C2080C] px-1 text-[10px] text-white">{count}</span>
       )}
     </Link>
   );

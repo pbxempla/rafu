@@ -17,7 +17,7 @@ export default function FindUsPage() {
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 md:text-base">
           Come and feel the fabric in person, or talk to us from wherever you are.
         </p>
-        <span className="mx-auto mt-6 block h-px w-16 bg-[#762826]" />
+        <span className="mx-auto mt-6 block h-px w-16 bg-[#C2080C]" />
       </header>
 
       <ul className="grid gap-8 md:grid-cols-[1fr_1.2fr]">
@@ -49,7 +49,7 @@ export default function FindUsPage() {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded mt-8 inline-block bg-black px-8 py-4 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]"
+                className="rounded mt-8 inline-block bg-black px-8 py-4 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]"
               >
                 Get directions
               </a>

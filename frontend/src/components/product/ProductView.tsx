@@ -102,7 +102,7 @@ export function ProductView({
           {product.compareAt && (
             <>
               <span className="text-neutral-400 line-through">{formatINR(product.compareAt)}</span>
-              <span className="text-sm text-[#762826]">{discount}% off</span>
+              <span className="text-sm text-[#C2080C]">{discount}% off</span>
             </>
           )}
         </p>
@@ -150,18 +150,16 @@ export function ProductView({
                   setError(false);
                 }}
                 aria-pressed={size === s.label}
-                className={`rounded relative min-w-12 border px-4 py-2.5 text-sm transition ${
-                  size === s.label ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
-                } disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300 disabled:hover:border-neutral-200 ${
-                  !s.inStock ? "line-through" : ""
-                }`}
+                className={`rounded relative min-w-12 border px-4 py-2.5 text-sm transition ${size === s.label ? "border-black bg-black text-white" : "border-neutral-300 hover:border-black"
+                  } disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300 disabled:hover:border-neutral-200 ${!s.inStock ? "line-through" : ""
+                  }`}
               >
                 {s.label}
               </button>
             ))}
           </div>
           {error && (
-            <p role="alert" className="mt-3 text-sm text-[#762826]">
+            <p role="alert" className="mt-3 text-sm text-[#C2080C]">
               Please select a size.
             </p>
           )}
@@ -186,7 +184,7 @@ export function ProductView({
           <button type="button" onClick={addToBag} className="rounded border border-black px-6 py-4 text-sm uppercase tracking-[0.2em] transition-colors hover:bg-black hover:text-white">
             Add to bag
           </button>
-          <button type="button" onClick={buyNow} className="rounded bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+          <button type="button" onClick={buyNow} className="rounded bg-black px-6 py-4 text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
             Buy now
           </button>
         </div>

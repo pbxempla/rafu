@@ -63,7 +63,7 @@ export function CartDrawer() {
                 <span className="tabular-nums">{formatINR(subtotal)}</span>
               </p>
               <p className="mt-1 text-xs text-neutral-500">Shipping and taxes are calculated at checkout.</p>
-              <Link href="/checkout" onClick={() => cart.closeDrawer()} className="rounded mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#762826]">
+              <Link href="/checkout" onClick={() => cart.closeDrawer()} className="rounded mt-4 block bg-black py-4 text-center text-sm uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#C2080C]">
                 Checkout
               </Link>
               <Link href="/cart" onClick={() => cart.closeDrawer()} className="mt-3 block text-center text-sm underline underline-offset-4">

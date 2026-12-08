@@ -95,8 +95,8 @@ export function Footer() {
         <div className="site-container py-10">
           <Reveal className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((f) => (
-              <div key={f.title} className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-700">
+              <div key={f.title} className="group flex items-center gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-700 transition-colors group-hover:bg-[#C2080C] group-hover:text-white">
                   {f.icon}
                 </div>
                 <div>
@@ -136,9 +136,16 @@ export function Footer() {
                       aria-label={s.label}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 transition-opacity hover:opacity-75"
+                      className="group flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 transition-colors hover:bg-[#C2080C]"
                     >
-                      <Image src={s.iconSrc} alt="" width={16} height={16} className="h-4 w-4" aria-hidden />
+                      <Image
+                        src={s.iconSrc}
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="h-4 w-4 transition-all group-hover:brightness-0 group-hover:invert"
+                        aria-hidden
+                      />
                     </a>
                   </li>
                 ))}
@@ -195,7 +202,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+                className="w-full rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#C2080C]"
               >
                 {subscribed ? "Subscribed!" : "Subscribe"}
               </button>
