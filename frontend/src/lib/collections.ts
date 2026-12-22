@@ -1,4 +1,4 @@
-import { products, type Product } from "./products";
+import type { Product } from "./products";
 
 export type Collection = {
   slug: string;
@@ -30,4 +30,3 @@ export const collections: Collection[] = [
 ];
 
 export const getCollection = (slug: string) => collections.find((c) => c.slug === slug);
-export const collectionProducts = (c: Collection) => products.filter(c.match);
