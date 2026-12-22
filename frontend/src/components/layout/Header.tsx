@@ -10,6 +10,7 @@ import { ReadyToShipToggle } from "./ReadyToShipToggle";
 const primaryNav = ["Women", "Men", "Gamcha wear", "Jamdani"];
 const categoryNav = [
   { label: "Jamdani sarees" },
+  { label: "Winter wear" },
   { label: "Gamcha dresses" },
   { label: "Co-ord sets" },
   { label: "Kurta sets" },

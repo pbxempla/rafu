@@ -19,6 +19,8 @@ export const collections: Collection[] = [
   { slug: "gamcha-dresses", title: "Gamcha dresses", description: "Wrap, shirt and tiered dresses in soft gamcha cotton.", match: cat("gamcha-dresses") },
   { slug: "co-ord-sets", title: "Co-ord sets", description: "Matching sets in handloom gamcha cotton.", match: cat("co-ord-sets") },
   { slug: "kurta-sets", title: "Kurta sets", description: "Straight kurtas with matching pants.", match: cat("kurta-sets") },
+  { slug: "jamdani-dresses", title: "Jamdani dresses", description: "Dresses woven from handloom jamdani cotton.", match: (p) => p.categorySlug === "jamdani-dresses" || (p.art === "jamdani" && /dress/i.test(p.name)) },
+  { slug: "winter-wear", title: "Winter wear", description: "Shawls, stoles and jackets for the colder months.", match: (p) => p.categorySlug === "winter-wear" || /winter|shawl|jacket|cape|stole/i.test(p.name) },
   { slug: "dupattas-stoles", title: "Dupattas & stoles", description: "Featherlight jamdani dupattas and stoles.", match: cat("dupattas-stoles") },
   { slug: "gifting", title: "Gifting", description: "Easy, thoughtful gifts: stoles and dupattas.", match: cat("dupattas-stoles") },
   { slug: "bestsellers", title: "Bestsellers", description: "The pieces our customers come back for.", match: (p) => !!p.bestseller },

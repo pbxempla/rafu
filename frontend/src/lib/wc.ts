@@ -86,7 +86,11 @@ function colourHex(name: string): string {
   return "#762826";
 }
 
-function mapWcProduct(p: WcProductRaw): Product {
+/**
+ * `newestMs` is the creation time of the newest product in the batch. "New" is measured against it
+ * rather than the clock, because reading the current time is not allowed while a page is prerendered.
+ */
+function mapWcProduct(p: WcProductRaw, newestMs = 0): Product {
   const cat = p.categories?.[0] ?? { name: "Uncategorized", slug: "all" };
   const tagSlugs = new Set((p.tags ?? []).map((t) => t.slug.toLowerCase()));
   const textHaystack = `${p.name} ${cat.slug} ${Array.from(tagSlugs).join(" ")}`.toLowerCase();
@@ -113,7 +117,7 @@ function mapWcProduct(p: WcProductRaw): Product {
   const images = imgs.length > 0 ? { [colours[0].name]: imgs, default: imgs } : undefined;
 
   const createdAt = p.date_created ? new Date(p.date_created).getTime() : 0;
-  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  const isRecent = newestMs > 0 && createdAt > newestMs - 30 * 24 * 60 * 60 * 1000;
 
   return {
     id: p.id,
@@ -130,7 +134,7 @@ function mapWcProduct(p: WcProductRaw): Product {
         ? "men"
         : "women",
     bestseller: p.featured || tagSlugs.has("bestseller") || (p.total_sales ?? 0) > 0,
-    isNew: tagSlugs.has("new") || createdAt > thirtyDaysAgo,
+    isNew: tagSlugs.has("new") || isRecent,
     art: textHaystack.includes("gamcha") ? "gamcha" : "jamdani",
     colours,
     sizes,
@@ -180,7 +184,8 @@ export async function fetchProducts(params: Record<string, string | number> = {}
       per_page: 100,
       ...params,
     });
-    return raw.map(mapWcProduct);
+    const newest = Math.max(0, ...raw.map((p) => (p.date_created ? new Date(p.date_created).getTime() : 0)));
+    return raw.map((p) => mapWcProduct(p, newest));
   } catch (err) {
     console.error("fetchProducts failed:", err);
     return [];

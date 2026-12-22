@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ProductArt } from "@/components/product/ProductArt";
 import { Reveal } from "@/components/Reveal";
+import { SectionHeader } from "./SectionHeader";
 import type { Product } from "@/lib/products";
 import { testimonials } from "@/lib/testimonials";
 
@@ -65,13 +66,8 @@ export function Testimonials({ products = [] }: { products?: Product[] }) {
   }, [paused, move]);
 
   return (
-    <section className="site-container pb-5" aria-labelledby="trusted-heading">
-      <Reveal className="mb-5 text-center">
-        <h2 id="trusted-heading" className="font-serif text-2xl uppercase tracking-[0.06em] md:text-4xl">
-          Trusted by our customers
-        </h2>
-        <span className="mx-auto mt-4 block h-px w-16 bg-[#C2080C]" />
-      </Reveal>
+    <section className="site-container py-8 md:py-12" aria-labelledby="trusted-heading">
+      <SectionHeader id="trusted-heading" title="Trusted by our customers" />
 
       <Reveal className="relative">
         <div
